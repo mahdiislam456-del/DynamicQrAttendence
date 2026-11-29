@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" role="img" aria-labelledby="title desc">
+  <title id="title">Metropolitan University logo</title>
+  <desc id="desc">Metropolitan University wordmark with Bengali heading and red blue emblem</desc>
+  <text x="280" y="62" text-anchor="middle" font-family="Noto Sans Bengali, sans-serif" font-size="30" font-weight="700" fill="#111827" stroke="#ffffff" stroke-width="5" paint-order="stroke">মেট্রোপলিটন ইউনিভার্সিটি</text>
+  <text x="275" y="158" text-anchor="middle" font-family="Arial, sans-serif" font-size="62" font-weight="700" font-style="italic" fill="#34248f" stroke="#ffffff" stroke-width="4" paint-order="stroke">Metropolitan</text>
+  <path d="M90 178H480" stroke="#e21d2d" stroke-width="3"/>
+  <path d="M112 190h74l-31 28h-74z" fill="#9fa1a5"/>
+  <path d="M146 190h78l-34 28h-78z" fill="#16065d"/>
+  <path d="M121 218h75l-34 30h-76z" fill="#ee202c"/>
+  <text x="310" y="238" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke"><tspan font-size="48" fill="#e21d2d">U</tspan><tspan font-size="31" fill="#6b7280">NIVERSITY</tspan></text>
+</svg>
