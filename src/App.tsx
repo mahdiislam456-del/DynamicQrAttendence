@@ -3300,49 +3300,49 @@ export default function App() {
   const [opsToggles, setOpsToggles] = useState({ autoRotate: true, alerts: true, broadcast: true })
 
   useEffect(() => {
-    const background = theme === 'light' ? '#fbf7ef' : '#070b14'
+    const background = theme === 'light' ? '#f4f7fb' : '#0b1220'
     document.documentElement.style.background = background
     document.body.style.background = background
   }, [theme])
 
   const themeVars = theme === 'dark'
     ? {
-        ['--color-bg' as any]: '#080d1b',
-        ['--color-surface' as any]: '#111a31',
-        ['--color-surface-2' as any]: '#1a2645',
-        ['--color-border' as any]: 'rgba(164, 179, 222, 0.19)',
-        ['--color-border-bright' as any]: 'rgba(111, 218, 225, 0.42)',
-        ['--color-accent' as any]: '#55dfd2',
-        ['--color-accent-dim' as any]: 'rgba(85, 223, 210, 0.14)',
-        ['--color-accent-glow' as any]: 'rgba(85, 223, 210, 0.38)',
-        ['--color-purple' as any]: '#b18aff',
-        ['--color-purple-dim' as any]: 'rgba(177, 138, 255, 0.16)',
-        ['--color-amber' as any]: '#ffc36c',
-        ['--color-red' as any]: '#ff6f91',
-        ['--color-text' as any]: '#f4f4ff',
-        ['--color-muted' as any]: '#a0aac8',
-        ['--color-subtle' as any]: '#d0d5f0',
-        ['--control-bg' as any]: '#0c1428',
-        ['--control-text' as any]: '#f4f4ff',
+        ['--color-bg' as any]: '#0b1220',
+        ['--color-surface' as any]: '#121d2e',
+        ['--color-surface-2' as any]: '#1a293d',
+        ['--color-border' as any]: 'rgba(164, 181, 202, 0.16)',
+        ['--color-border-bright' as any]: 'rgba(82, 214, 160, 0.38)',
+        ['--color-accent' as any]: '#52d6a0',
+        ['--color-accent-dim' as any]: 'rgba(82, 214, 160, 0.12)',
+        ['--color-accent-glow' as any]: 'rgba(82, 214, 160, 0.22)',
+        ['--color-purple' as any]: '#a994ef',
+        ['--color-purple-dim' as any]: 'rgba(169, 148, 239, 0.12)',
+        ['--color-amber' as any]: '#efb75e',
+        ['--color-red' as any]: '#f07878',
+        ['--color-text' as any]: '#f3f6fb',
+        ['--color-muted' as any]: '#9aa9bd',
+        ['--color-subtle' as any]: '#d1d9e5',
+        ['--control-bg' as any]: '#101a2a',
+        ['--control-text' as any]: '#f3f6fb',
       }
     : {
-        ['--color-bg' as any]: '#fbf7ef',
-        ['--color-surface' as any]: '#fffaf1',
-        ['--color-surface-2' as any]: '#f1e8d9',
-        ['--color-border' as any]: 'rgba(130, 105, 75, 0.2)',
-        ['--color-border-bright' as any]: 'rgba(8, 137, 155, 0.38)',
-        ['--color-accent' as any]: '#087f8c',
-        ['--color-accent-dim' as any]: 'rgba(8, 127, 140, 0.12)',
-        ['--color-accent-glow' as any]: 'rgba(8, 127, 140, 0.22)',
-        ['--color-purple' as any]: '#7553dc',
-        ['--color-purple-dim' as any]: 'rgba(117, 83, 220, 0.13)',
-        ['--color-amber' as any]: '#b76512',
-        ['--color-red' as any]: '#d84468',
-        ['--color-text' as any]: '#17223b',
-        ['--color-muted' as any]: '#667391',
-        ['--color-subtle' as any]: '#3f4b69',
-        ['--control-bg' as any]: '#fffaf1',
-        ['--control-text' as any]: '#17223b',
+        ['--color-bg' as any]: '#f4f7fb',
+        ['--color-surface' as any]: '#ffffff',
+        ['--color-surface-2' as any]: '#edf2f7',
+        ['--color-border' as any]: 'rgba(75, 95, 120, 0.16)',
+        ['--color-border-bright' as any]: 'rgba(13, 148, 101, 0.34)',
+        ['--color-accent' as any]: '#0d9465',
+        ['--color-accent-dim' as any]: 'rgba(13, 148, 101, 0.1)',
+        ['--color-accent-glow' as any]: 'rgba(13, 148, 101, 0.18)',
+        ['--color-purple' as any]: '#7057be',
+        ['--color-purple-dim' as any]: 'rgba(112, 87, 190, 0.1)',
+        ['--color-amber' as any]: '#a96812',
+        ['--color-red' as any]: '#c84747',
+        ['--color-text' as any]: '#182538',
+        ['--color-muted' as any]: '#64748b',
+        ['--color-subtle' as any]: '#40516a',
+        ['--control-bg' as any]: '#ffffff',
+        ['--control-text' as any]: '#182538',
       }
 
   const emitToast = useCallback((message: string, tone: 'success' | 'warning' | 'tick' = 'success') => {

@@ -1,8 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap');
 @import 'tailwindcss';
 
 @theme {
-  --font-display: 'Outfit', sans-serif;
+  --font-display: 'Inter', sans-serif;
   --font-mono: 'DM Mono', monospace;
 
   --color-bg: #070b14;
@@ -1699,7 +1699,257 @@ textarea { font: inherit; }
     margin: 12px 0 8px;
     font-size: 40px;
   }
+}
 
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.app-shell {
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgba(82, 214, 160, 0.06), transparent 34%),
+    radial-gradient(ellipse at 90% 8%, rgba(105, 129, 190, 0.05), transparent 30%) !important;
+}
+
+.app-shell.light-mode {
+  background-image:
+    radial-gradient(ellipse at 10% 0%, rgba(13, 148, 101, 0.055), transparent 32%),
+    radial-gradient(ellipse at 92% 6%, rgba(79, 111, 173, 0.045), transparent 28%) !important;
+}
+
+.app-shell .topbar {
+  min-height: 64px;
+  border-bottom: 1px solid var(--color-border) !important;
+  background: rgba(11, 18, 32, 0.94) !important;
+  box-shadow: 0 6px 24px rgba(2, 8, 20, 0.12);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+.app-shell.light-mode .topbar {
+  background: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 4px 18px rgba(28, 48, 77, 0.06);
+}
+
+.app-shell .brand-mark {
+  border: 1px solid rgba(82, 214, 160, 0.3);
+  border-radius: 11px !important;
+  background: linear-gradient(145deg, #52d6a0, #49b995) !important;
+  box-shadow: 0 5px 16px rgba(27, 154, 111, 0.16) !important;
+}
+
+.app-shell > nav[aria-label="Main navigation"] {
+  min-height: 54px;
+  border-bottom: 1px solid var(--color-border) !important;
+  background: rgba(14, 23, 37, 0.94) !important;
+  box-shadow: 0 4px 16px rgba(2, 8, 20, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+.app-shell.light-mode > nav[aria-label="Main navigation"] {
+  background: rgba(255, 255, 255, 0.94) !important;
+}
+
+.app-shell > nav[aria-label="Main navigation"] button.action-button {
+  min-height: 36px;
+  border-radius: 9px;
+}
+
+.app-shell > nav[aria-label="Main navigation"] button[aria-current="page"] {
+  border-color: rgba(82, 214, 160, 0.3) !important;
+  background: var(--color-accent-dim) !important;
+  box-shadow: none !important;
+}
+
+.app-shell .action-button {
+  border-radius: 9px;
+  font-weight: 600;
+  letter-spacing: 0;
+  transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.app-shell .action-button:not(:disabled):hover {
+  transform: translateY(-1px);
+  filter: none;
+}
+
+.app-shell .action-button.subtle {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: none;
+}
+
+.app-shell .action-button.subtle:hover {
+  border-color: var(--color-border-bright);
+  background: var(--color-surface-2);
+}
+
+.app-shell .action-button.primary {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #062219;
+  box-shadow: 0 4px 12px var(--color-accent-dim);
+}
+
+.app-shell.light-mode .action-button.primary {
+  color: #ffffff;
+}
+
+.app-shell .glass-panel,
+.app-shell .metric-card,
+.app-shell .intel-card,
+.app-shell .command-tile,
+.app-shell .ops-card,
+.app-shell .mini-stat-box,
+.app-shell .smart-box,
+.app-shell .token-box,
+.app-shell .probe-box {
+  border-color: var(--color-border);
+  border-radius: 15px;
+  box-shadow: 0 8px 24px rgba(2, 8, 20, 0.1);
+}
+
+.app-shell .glass-panel {
+  background: var(--color-surface) !important;
+}
+
+.app-shell.light-mode .glass-panel,
+.app-shell.light-mode .metric-card,
+.app-shell.light-mode .intel-card,
+.app-shell.light-mode .command-tile,
+.app-shell.light-mode .ops-card,
+.app-shell.light-mode .mini-stat-box,
+.app-shell.light-mode .smart-box,
+.app-shell.light-mode .token-box,
+.app-shell.light-mode .probe-box {
+  box-shadow: 0 8px 24px rgba(30, 50, 80, 0.055);
+}
+
+.app-shell .glass-panel:hover,
+.app-shell .metric-card:hover,
+.app-shell .intel-card:hover,
+.app-shell .command-tile:hover,
+.app-shell .ops-card:hover {
+  border-color: var(--color-border-bright);
+  box-shadow: 0 12px 28px rgba(2, 8, 20, 0.14);
+}
+
+.app-shell.light-mode .glass-panel:hover,
+.app-shell.light-mode .metric-card:hover,
+.app-shell.light-mode .intel-card:hover,
+.app-shell.light-mode .command-tile:hover,
+.app-shell.light-mode .ops-card:hover {
+  box-shadow: 0 12px 26px rgba(30, 50, 80, 0.09);
+}
+
+.app-shell input,
+.app-shell select,
+.app-shell textarea {
+  border-radius: 9px;
+}
+
+.app-shell input:focus,
+.app-shell select:focus,
+.app-shell textarea:focus {
+  box-shadow: 0 0 0 3px var(--color-accent-dim);
+}
+
+.app-shell .teacher-layout > aside {
+  border-radius: 15px;
+  background: var(--color-surface) !important;
+  box-shadow: 0 8px 24px rgba(2, 8, 20, 0.1);
+}
+
+.app-shell .top-panel,
+.app-shell .hero-strip {
+  border-radius: 16px !important;
+}
+
+.login-screen {
+  background:
+    radial-gradient(ellipse at 16% 12%, rgba(82, 214, 160, 0.12), transparent 36%),
+    radial-gradient(ellipse at 88% 84%, rgba(87, 112, 165, 0.13), transparent 34%),
+    #0b1220;
+}
+
+.login-screen::before {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.025) 1px, transparent 1px);
+}
+
+.login-screen.light-mode {
+  background:
+    radial-gradient(ellipse at 12% 10%, rgba(13, 148, 101, 0.09), transparent 36%),
+    radial-gradient(ellipse at 90% 86%, rgba(79, 111, 173, 0.08), transparent 34%),
+    #f4f7fb;
+}
+
+.login-screen .login-brand-mark {
+  border-color: rgba(82, 214, 160, 0.28);
+  border-radius: 13px;
+  background: linear-gradient(145deg, rgba(82, 214, 160, 0.16), rgba(82, 214, 160, 0.06));
+  color: #52d6a0;
+  box-shadow: none;
+}
+
+.login-screen .login-showcase-copy h2 {
+  letter-spacing: -0.065em;
+  line-height: 1.02;
+}
+
+.login-screen .login-showcase-copy h2 span,
+.login-screen .login-eyebrow > span,
+.login-screen .login-live-card-head i {
+  color: #52d6a0;
+  background: #52d6a0;
+  box-shadow: 0 0 14px rgba(82, 214, 160, 0.35);
+}
+
+.login-screen.light-mode .login-showcase-copy h2 span {
+  color: #0d9465 !important;
+}
+
+.login-screen .login-card {
+  border-radius: 18px !important;
+}
+
+.login-screen.light-mode .login-card {
+  border-color: rgba(75, 95, 120, 0.14) !important;
+}
+
+@media (max-width: 760px) {
+  .app-shell .topbar {
+    min-height: 56px;
+  }
+
+  .app-shell > nav[aria-label="Main navigation"] {
+    top: 56px !important;
+    padding: 8px 14px !important;
+  }
+
+  .app-shell > nav[aria-label="Main navigation"] > div:first-child {
+    width: 100%;
+    padding-bottom: 2px;
+  }
+
+  .app-shell > nav[aria-label="Main navigation"] > div:last-child {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 560px) {
   .login-showcase-copy p {
     font-size: 13px;
   }
@@ -2478,4 +2728,180 @@ textarea { font: inherit; }
 .app-shell.light-mode .teacher-layout > aside {
   border-color: rgba(117, 83, 220, 0.22) !important;
   box-shadow: 0 18px 40px rgba(73, 52, 140, 0.09), inset 0 1px 0 #ffffff;
+}
+
+.app-shell {
+  font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+  background-color: var(--color-bg) !important;
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgba(82, 214, 160, 0.05), transparent 34%),
+    radial-gradient(ellipse at 90% 8%, rgba(105, 129, 190, 0.04), transparent 30%) !important;
+}
+
+.app-shell::before {
+  content: none !important;
+}
+
+.app-shell .topbar,
+.app-shell.dark-mode .topbar,
+.app-shell.light-mode .topbar {
+  min-height: 64px;
+  border-color: var(--color-border) !important;
+  background: var(--color-surface) !important;
+  box-shadow: 0 4px 18px rgba(2, 8, 20, 0.07);
+}
+
+.app-shell > nav[aria-label="Main navigation"],
+.app-shell.dark-mode > nav[aria-label="Main navigation"],
+.app-shell.light-mode > nav[aria-label="Main navigation"] {
+  min-height: 54px;
+  border-color: var(--color-border) !important;
+  background: var(--color-surface) !important;
+  box-shadow: 0 3px 14px rgba(2, 8, 20, 0.05);
+}
+
+.app-shell > nav[aria-label="Main navigation"] button[aria-current="page"] {
+  border-color: var(--color-border-bright) !important;
+  background: var(--color-accent-dim) !important;
+  box-shadow: none !important;
+}
+
+.app-shell .brand-mark {
+  border-color: rgba(82, 214, 160, 0.28);
+  background: linear-gradient(145deg, #52d6a0, #49b995) !important;
+  box-shadow: 0 5px 16px rgba(27, 154, 111, 0.16) !important;
+}
+
+.app-shell .glass-panel,
+.app-shell .metric-card,
+.app-shell .intel-card,
+.app-shell .command-tile,
+.app-shell .mini-stat-box,
+.app-shell .token-box,
+.app-shell .smart-box,
+.app-shell .ops-card,
+.app-shell .ai-item,
+.app-shell .leader-row,
+.app-shell .alert-item,
+.app-shell .watch-item,
+.app-shell .probe-box,
+.app-shell .top-panel,
+.app-shell section {
+  border-color: var(--color-border) !important;
+  background: var(--color-surface) !important;
+  background-image: none !important;
+  box-shadow: 0 8px 24px rgba(2, 8, 20, 0.08) !important;
+  backdrop-filter: none;
+}
+
+.app-shell .teacher-layout > aside {
+  border-color: var(--color-border) !important;
+  background: var(--color-surface) !important;
+  box-shadow: 0 8px 24px rgba(2, 8, 20, 0.08) !important;
+}
+
+.app-shell .action-button.primary {
+  border-color: var(--color-accent) !important;
+  background: var(--color-accent) !important;
+  color: #062219 !important;
+  box-shadow: 0 4px 12px var(--color-accent-dim) !important;
+}
+
+.app-shell.light-mode .action-button.primary {
+  color: #ffffff !important;
+}
+
+.app-shell .action-button.subtle {
+  border-color: var(--color-border) !important;
+  background: var(--color-surface) !important;
+  color: var(--color-text);
+  box-shadow: none !important;
+}
+
+.app-shell .glass-panel,
+.app-shell .metric-card,
+.app-shell .intel-card,
+.app-shell .command-tile,
+.app-shell .ops-card,
+.app-shell section {
+  border-radius: 15px;
+}
+
+.app-shell .glass-panel:hover,
+.app-shell .metric-card:hover,
+.app-shell .intel-card:hover,
+.app-shell .command-tile:hover,
+.app-shell .ops-card:hover,
+.app-shell section:hover {
+  border-color: var(--color-border-bright) !important;
+  box-shadow: 0 12px 28px rgba(2, 8, 20, 0.1) !important;
+  transform: translateY(-1px);
+}
+
+.login-screen {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 16% 12%, rgba(82, 214, 160, 0.1), transparent 36%),
+    radial-gradient(ellipse at 88% 84%, rgba(87, 112, 165, 0.1), transparent 34%),
+    #0b1220 !important;
+  animation: none;
+}
+
+.login-screen.light-mode {
+  background:
+    radial-gradient(ellipse at 12% 10%, rgba(13, 148, 101, 0.08), transparent 36%),
+    radial-gradient(ellipse at 90% 86%, rgba(79, 111, 173, 0.07), transparent 34%),
+    #f4f7fb !important;
+}
+
+.login-screen .login-showcase-copy h2 {
+  line-height: 1.02;
+  letter-spacing: -0.065em;
+}
+
+.login-screen .login-showcase-copy h2 span {
+  color: #52d6a0;
+  background: none;
+  box-shadow: none;
+}
+
+.login-screen .login-eyebrow > span,
+.login-screen .login-live-card-head i {
+  background: #52d6a0;
+  box-shadow: 0 0 14px rgba(82, 214, 160, 0.35);
+}
+
+.login-screen.light-mode .login-showcase-copy h2 span {
+  color: #0d9465 !important;
+}
+
+.login-screen .login-card {
+  border-radius: 18px !important;
+  box-shadow: 0 24px 64px rgba(2, 8, 20, 0.2) !important;
+}
+
+.login-screen.light-mode .login-card {
+  border-color: rgba(75, 95, 120, 0.14) !important;
+  box-shadow: 0 24px 64px rgba(28, 48, 77, 0.1) !important;
+}
+
+@media (max-width: 760px) {
+  .app-shell .topbar {
+    min-height: 56px;
+  }
+
+  .app-shell > nav[aria-label="Main navigation"] {
+    top: 56px !important;
+    padding: 8px 14px !important;
+  }
+
+  .app-shell > nav[aria-label="Main navigation"] > div:first-child {
+    width: 100%;
+    padding-bottom: 2px;
+  }
+
+  .app-shell > nav[aria-label="Main navigation"] > div:last-child {
+    width: 100%;
+    justify-content: flex-end;
+  }
 }
