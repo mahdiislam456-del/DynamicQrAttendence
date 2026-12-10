@@ -3,7 +3,7 @@ import QRCode from 'qrcode'
 import * as XLSX from 'xlsx'
 import SRS from './SRS'
 import MobileScanner from './MobileScanner'
-import { submitCheckin, fetchServerCheckins, fetchRoomLock, updateRoomLock, normalizeStudentId, requestRegistrationOtp, verifyRegistrationOtp, loginTeacher, loginStudent, loginDeptHead, requestAuthorityLoginOtp, verifyAuthorityLoginOtp, loginAuthority, fetchManagedUsers, fetchTeacherStudents, removeManagedUser, fetchDeptHeadPendingRequests, fetchDeptHeadDecisionHistory, approveDeptHeadTeacher, rejectDeptHeadTeacher, type ManagedUser, type RoomLock } from './api'
+import { submitCheckin, fetchServerCheckins, fetchRoomLock, updateRoomLock, normalizeStudentId, requestRegistrationOtp, verifyRegistrationOtp, loginTeacher, loginStudent, loginDeptHead, requestAuthorityLoginOtp, verifyAuthorityLoginOtp, loginAuthority, fetchManagedUsers, removeManagedUser, fetchDeptHeadPendingRequests, fetchDeptHeadDecisionHistory, approveDeptHeadTeacher, rejectDeptHeadTeacher, type ManagedUser, type RoomLock } from './api'
 import CheckinsPage from './CheckinsPage'
 import UniversityAssistant from './UniversityAssistant'
 
@@ -90,7 +90,7 @@ const STUDENT_PROFILES: Record<string, StudentProfile> = {
     name: 'Aisha Rahman',
     studentId: '123-456-789',
     email: 'aisha.rahman@metrouni.edu.bd',
-    enrolledCourses: ['CS 4821'],
+    enrolledCourses: [],
     teacherName: 'Dr. Elena Vasquez',
     teacherDepartment: 'Computer Science',
     teacherOfficeHours: 'Tue & Thu, 14:00-16:00',
@@ -136,25 +136,6 @@ const SESSIONS: Session[] = [
   { id: 's1', course: 'CS 4821', title: 'Advanced Algorithms', instructor: 'Dr. Elena Vasquez', room: 'Hall B-204', startTime: new Date(Date.now() - 18 * 60000), totalEnrolled: 52, department: 'CSE', section: 'A', joinCode: 'CSE4821' },
   { id: 's2', course: 'MATH 3210', title: 'Linear Algebra', instructor: 'Prof. James Nakamura', room: 'Hall A-101', startTime: new Date(Date.now() - 45 * 60000), totalEnrolled: 38, department: 'CSE', section: 'B', joinCode: 'MATH3210' },
   { id: 's3', course: 'PHYS 2110', title: 'Quantum Mechanics I', instructor: 'Dr. Amira Osei', room: 'Lab C-003', startTime: new Date(Date.now() - 5 * 60000), totalEnrolled: 24, department: 'EEE', section: 'C', joinCode: 'PHYS2110' },
-]
-
-const INITIAL_ATTENDEES: Attendee[] = [
-  { id: 'a1', name: 'Alice Thornton', studentId: 'CS2024001', email: 'a.thornton@uni.edu', checkInTime: new Date(Date.now() - 16 * 60000), status: 'present' },
-  { id: 'a2', name: 'Marcus Okafor', studentId: 'CS2024002', email: 'm.okafor@uni.edu', checkInTime: new Date(Date.now() - 15 * 60000), status: 'present' },
-  { id: 'a3', name: 'Priya Menon', studentId: 'CS2024003', email: 'p.menon@uni.edu', checkInTime: new Date(Date.now() - 14 * 60000), status: 'present' },
-  { id: 'a4', name: 'Luca Ferretti', studentId: 'CS2024004', email: 'l.ferretti@uni.edu', checkInTime: new Date(Date.now() - 13 * 60000), status: 'present' },
-  { id: 'a5', name: 'Zara Khalid', studentId: 'CS2024005', email: 'z.khalid@uni.edu', checkInTime: new Date(Date.now() - 11 * 60000), status: 'present' },
-  { id: 'a6', name: 'Tom Westbrook', studentId: 'CS2024006', email: 't.westbrook@uni.edu', checkInTime: new Date(Date.now() - 9 * 60000), status: 'present' },
-  { id: 'a7', name: 'Ingrid Lindqvist', studentId: 'CS2024007', email: 'i.lindqvist@uni.edu', checkInTime: new Date(Date.now() - 7 * 60000), status: 'present' },
-  { id: 'a8', name: 'Carlos Reyes', studentId: 'CS2024008', email: 'c.reyes@uni.edu', checkInTime: new Date(Date.now() - 5 * 60000), status: 'late' },
-  { id: 'a9', name: 'Nadia Petrova', studentId: 'CS2024009', email: 'n.petrova@uni.edu', checkInTime: new Date(Date.now() - 3 * 60000), status: 'late' },
-  { id: 'a10', name: 'Jin-ho Park', studentId: 'CS2024010', email: 'j.park@uni.edu', checkInTime: new Date(Date.now() - 90000), status: 'late' },
-]
-
-const SIMULATED_NAMES = [
-  ['Fatima Al-Rashid', 'CS2024011'], ['Samuel Obi', 'CS2024012'],
-  ['Mei-Ling Wu', 'CS2024013'], ['Arjun Sharma', 'CS2024014'],
-  ['Chloe Beaumont', 'CS2024015'], ['Diego Morales', 'CS2024016'],
 ]
 
 function fmt(d: Date) {
@@ -225,8 +206,6 @@ function isTokenValid(token: string, expectedSessionId?: string, now = Date.now(
   const expectedSignature = hashTokenPayload(`${sessionId}|${teacherKey}|${courseKey}|${rotation}|${slot}|${QR_SECRET}`)
   return signature === expectedSignature && currentSlot === slot
 }
-
-let simCounter = 0
 
 const audioState: { ctx: AudioContext | null } = { ctx: null }
 
@@ -631,7 +610,7 @@ function StudentDashboard({ theme, onOpenScanner, onProfilePhotoChange, profile,
   }
 
   return (
-    <div style={{ padding: 24, display: 'grid', gap: 20 }}>
+    <div className="student-dashboard" style={{ padding: 24, display: 'grid', gap: 20 }}>
       {isCameraOpen && <div role="dialog" aria-modal="true" aria-labelledby="profile-camera-title" onClick={event => { if (event.target === event.currentTarget) setIsCameraOpen(false) }} onKeyDown={event => { if (event.key === 'Escape') setIsCameraOpen(false) }} style={{ position: 'fixed', inset: 0, zIndex: 100, display: 'grid', placeItems: 'center', padding: 20, background: 'rgba(2,6,23,0.78)', backdropFilter: 'blur(8px)' }}>
         <div style={{ width: 'min(100%, 520px)', padding: 18, borderRadius: 14, border: '1px solid var(--color-border-bright)', background: 'var(--color-surface)', color: 'var(--color-text)', boxShadow: '0 24px 80px rgba(0,0,0,0.45)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 12 }}>
@@ -698,7 +677,7 @@ function StudentDashboard({ theme, onOpenScanner, onProfilePhotoChange, profile,
         {enrolledTeacherCourses.length ? (
           <div style={{ display: 'grid', gap: 10, marginTop: 16 }}>
             {enrolledTeacherCourses.map(course => (
-              <div key={course.id} style={{ display: 'grid', gridTemplateColumns: '1fr repeat(3, minmax(0, 1fr))', gap: 12, border: '1px solid var(--color-border)', borderRadius: 12, padding: 12, background: theme === 'light' ? 'rgba(255,255,255,0.74)' : 'rgba(15,23,42,0.62)' }}>
+              <div key={course.id} style={{ display: 'grid', gridTemplateColumns: '1fr repeat(3, minmax(0, 1fr))', gap: 12, border: '1px solid var(--color-border)', borderRadius: 12, padding: 12, background: theme === 'light' ? 'rgba(255,250,242,0.82)' : 'rgba(15,23,42,0.62)' }}>
                 <div>
                   <div style={{ fontSize: 10, fontFamily: 'var(--font-mono)', color: 'var(--color-accent)', marginBottom: 5 }}>{course.course}</div>
                   <div style={{ fontSize: 13, fontWeight: 700 }}>{course.title}</div>
@@ -757,7 +736,7 @@ function StudentDashboard({ theme, onOpenScanner, onProfilePhotoChange, profile,
               const coursePct = Math.round((course.present + course.late * 0.5) / course.total * 100)
               const courseTone = getRiskTone(coursePct)
               return (
-                <button key={course.course} onClick={() => setSelectedCourse(course.course)} style={{ textAlign: 'left', width: '100%', border: selectedCourse === course.course ? '1px solid var(--color-accent)' : '1px solid var(--color-border)', borderRadius: 14, background: theme === 'light' ? 'rgba(255,255,255,0.9)' : 'rgba(15, 23, 42, 0.75)', padding: 14, cursor: 'pointer' }}>
+                <button key={course.course} onClick={() => setSelectedCourse(course.course)} style={{ textAlign: 'left', width: '100%', border: selectedCourse === course.course ? '1px solid var(--color-accent)' : '1px solid var(--color-border)', borderRadius: 14, background: theme === 'light' ? 'rgba(255,250,242,0.94)' : 'rgba(15, 23, 42, 0.75)', padding: 14, cursor: 'pointer' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
                     <div>
                       <div style={{ fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--color-muted)' }}>{course.course}</div>
@@ -950,15 +929,14 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
   const [offlineMode, setOfflineMode] = useState(false)
   const [offlineToken, setOfflineToken] = useState(() => generateOfflineToken(initialSession.id, initialSession.instructor, initialSession.course))
   const [qrCanvas, setQrCanvas] = useState<HTMLCanvasElement | null>(null)
-  const [attendees, setAttendees] = useState<Attendee[]>(INITIAL_ATTENDEES)
+  const [attendees, setAttendees] = useState<Attendee[]>([])
   const [now, setNow] = useState(new Date())
   const [tab, setTab] = useState<'roster' | 'analytics'>('roster')
-  const [simIdx, setSimIdx] = useState(0)
   const [justAdded, setJustAdded] = useState<string | null>(null)
   const [showAddModal, setShowAddModal] = useState(false)
   const [statusFilter, setStatusFilter] = useState<'all' | 'present' | 'late'>('all')
   const [searchQuery, setSearchQuery] = useState('')
-  const [manualStudentId, setManualStudentId] = useState('CS2024001')
+  const [manualStudentId, setManualStudentId] = useState('')
   const [manualStatus, setManualStatus] = useState<'present' | 'late'>('late')
   const [manualReason, setManualReason] = useState('Phone/camera issue')
   const [scanToast, setScanToast] = useState<string | null>(null)
@@ -968,6 +946,8 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
 
   const session = visibleSessions.find(s => s.id === activeSessionId) ?? visibleSessions[0] ?? emptyTeacherSession
   const teacherIdentity = instructorName || session.instructor
+  const enrolledStudentsForSession = enrolledStudents.filter(profile => profile.enrolledCourses.includes(session.course))
+  const enrolledCount = enrolledStudentsForSession.length
   const ownsRoomLock = roomLock?.sessionId === session.id && roomLock.teacher === teacherIdentity
 
   useEffect(() => {
@@ -1005,12 +985,15 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
       const parts = detail.token.split('-')
       const sid = parts.length >= 7 ? parts.slice(1, -5).join('-') : parts[1] ?? activeSessionId
       if (sid !== activeSessionId) return
+      const studentId = normalizeStudentId(detail.student?.studentId || '')
+      const enrolledStudent = enrolledStudentsForSession.find(profile => normalizeStudentId(profile.studentId) === studentId)
+      if (!enrolledStudent) return
 
       const newAttendee: Attendee = {
         id: `scan-${detail.time}`,
-        name: detail.student?.name || 'Registered student',
-        studentId: detail.student?.studentId || detail.token,
-        email: detail.student?.email || '',
+        name: enrolledStudent.name,
+        studentId: enrolledStudent.studentId,
+        email: enrolledStudent.email,
         checkInTime: new Date(detail.time),
         status: detail.time > session.startTime.getTime() + LATE_GRACE_MS ? 'late' : 'present',
       }
@@ -1023,7 +1006,7 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
 
     window.addEventListener('qr:checked-in', onCheckedIn as EventListener)
     return () => window.removeEventListener('qr:checked-in', onCheckedIn as EventListener)
-  }, [activeSessionId, session.startTime, soundEnabled])
+  }, [activeSessionId, enrolledStudentsForSession, session.startTime, soundEnabled])
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000)
@@ -1053,31 +1036,6 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
     return () => clearInterval(id)
   }, [isActive, offlineMode, activeSessionId, session.course, session.instructor, soundEnabled])
 
-  useEffect(() => {
-    if (!isActive) return
-    const id = setInterval(() => {
-      setSimIdx(i => {
-        if (i >= SIMULATED_NAMES.length) return i
-        const [name, studentId] = SIMULATED_NAMES[i]
-        const newAttendee: Attendee = {
-          id: `sim-${++simCounter}`,
-          name,
-          studentId,
-          email: `${name.split(' ')[0].toLowerCase()}@uni.edu`,
-          checkInTime: new Date(),
-          status: 'present',
-        }
-
-        setAttendees(prev => upsertAttendee(prev, newAttendee))
-        setJustAdded(newAttendee.id)
-        playTone('success', soundEnabled)
-        setTimeout(() => setJustAdded(null), 2000)
-        return i + 1
-      })
-    }, 12000)
-    return () => clearInterval(id)
-  }, [isActive, soundEnabled])
-
   const handleSessionChange = useCallback((id: string) => {
     setActiveSessionId(id)
     setCountdown(QR_INTERVAL)
@@ -1085,8 +1043,8 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
     const nextSession = visibleSessions.find(item => item.id === id)
     setToken(generateToken(id, 0, nextSession?.instructor ?? 'Unknown Instructor', nextSession?.course ?? id))
     setOfflineToken(generateOfflineToken(id, nextSession?.instructor ?? 'Unknown Instructor', nextSession?.course ?? id))
-    setAttendees(INITIAL_ATTENDEES)
-    setSimIdx(0)
+    setAttendees([])
+    setManualStudentId('')
     setIsCourseFinished(false)
     setOfflineMode(false)
   }, [visibleSessions])
@@ -1101,34 +1059,25 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
   const present = attendees.filter(a => a.status === 'present').length
   const late = attendees.filter(a => a.status === 'late').length
   const total = attendees.length
-  const enrollmentLimit = Math.max(1, session.totalEnrolled)
-  const absent = Math.max(0, session.totalEnrolled - total)
-  const attendancePct = Math.round((total / enrollmentLimit) * 100)
-  const courseDays = COURSE_ATTENDANCE_TOTALS[session.course]?.total ?? session.totalEnrolled
-  const finishedRoster = Array.from(new Map([
-    ...enrolledStudents
-      .filter(profile => profile.enrolledCourses.includes(session.course))
-      .map(profile => [profile.studentId, { name: profile.name, studentId: profile.studentId, email: profile.email }] as const),
-    ...attendees.map(student => [student.studentId, { name: student.name, studentId: student.studentId, email: student.email }] as const),
-  ]).values())
-  const finishedTotals = finishedRoster.map((student, index) => {
-    const linkedProfile = enrolledStudents.find(profile => profile.studentId === student.studentId && profile.enrolledCourses.includes(session.course))
-    const recorded = COURSE_ATTENDANCE_TOTALS[session.course]
-    const totalPresent = linkedProfile && recorded ? recorded.present : Math.max(1, courseDays - 4 - (index % 4))
-    const totalLate = linkedProfile && recorded ? recorded.late : 1 + (index % 3)
+  const absent = Math.max(0, enrolledCount - total)
+  const attendancePct = enrolledCount ? Math.round((total / enrolledCount) * 100) : 0
+  const finishedRoster = enrolledStudentsForSession.map(({ name, studentId, email }) => ({ name, studentId, email }))
+  const finishedTotals = finishedRoster.map(student => {
+    const checkin = attendees.find(attendee => normalizeStudentId(attendee.studentId) === normalizeStudentId(student.studentId))
+    const totalPresent = checkin?.status === 'present' ? 1 : 0
+    const totalLate = checkin?.status === 'late' ? 1 : 0
     return {
       student,
       present: totalPresent,
       late: totalLate,
-      absent: Math.max(0, courseDays - totalPresent - totalLate),
-      total: courseDays,
-      isEnrolled: Boolean(linkedProfile),
+      absent: isCourseFinished && !checkin ? 1 : 0,
+      total: checkin || isCourseFinished ? 1 : 0,
+      isEnrolled: true,
     }
   })
-  const enrolledCount = enrolledStudents.filter(profile => profile.enrolledCourses.includes(session.course)).length
   const trendSeries = [42, 48, 53, 56, 61, 69, 77, Math.max(40, attendancePct)]
   const avgCheckinMinutes = total ? Math.round(attendees.reduce((sum, a) => sum + (Date.now() - a.checkInTime.getTime()) / 60000, 0) / total) : 0
-  const liveVelocity = Math.max(1, Math.round((present / Math.max(1, session.totalEnrolled)) * 100))
+  const liveVelocity = enrolledCount ? Math.round((present / enrolledCount) * 100) : 0
   const systemHealth = Math.min(99, Math.max(80, attendancePct + 12))
   const onTimeRate = Math.min(100, Math.max(0, Math.round((present / Math.max(1, total)) * 100)))
   const riskIndex = Math.max(8, Math.min(95, 100 - attendancePct + late * 4))
@@ -1149,6 +1098,7 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
     delay: Math.max(2, Math.round((Date.now() - student.checkInTime.getTime()) / 60000)),
   }))
   const filteredAttendees = attendees.filter(a => {
+    if (!enrolledStudentsForSession.some(profile => normalizeStudentId(profile.studentId) === normalizeStudentId(a.studentId))) return false
     const matchesStatus = statusFilter === 'all' || a.status === statusFilter
     const query = searchQuery.trim().toLowerCase()
     const matchesSearch = !query || [a.name, a.studentId, a.email].some(value => value.toLowerCase().includes(query))
@@ -1158,14 +1108,16 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
 
   const handleManualOverride = useCallback(() => {
     const normalizedStudentId = normalizeStudentId(manualStudentId)
-    const target = attendees.find(student => normalizeStudentId(student.studentId) === normalizedStudentId)
-    const fallbackName = target?.name ?? 'Manual Student'
-    const fallbackEmail = target?.email ?? `${normalizedStudentId.toLowerCase()}@uni.edu`
+    const target = enrolledStudentsForSession.find(student => normalizeStudentId(student.studentId) === normalizedStudentId)
+    if (!target) {
+      emitToast?.('Choose an enrolled student for this course', 'warning')
+      return
+    }
     const completed: Attendee = {
       id: `manual-${Date.now()}`,
-      name: fallbackName,
-      studentId: normalizedStudentId,
-      email: fallbackEmail,
+      name: target.name,
+      studentId: target.studentId,
+      email: target.email,
       checkInTime: new Date(),
       status: manualStatus,
     }
@@ -1173,8 +1125,8 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
     setAttendees(prev => upsertAttendee(prev, completed))
     setJustAdded(completed.id)
     setTimeout(() => setJustAdded(null), 1600)
-    emitToast?.(`${fallbackName} marked ${manualStatus}`, manualStatus === 'late' ? 'warning' : 'success')
-  }, [attendees, emitToast, manualStatus, manualStudentId])
+    emitToast?.(`${target.name} marked ${manualStatus}`, manualStatus === 'late' ? 'warning' : 'success')
+  }, [emitToast, enrolledStudentsForSession, manualStatus, manualStudentId])
 
   const toggleRoomLock = useCallback(async () => {
     const payload = {
@@ -1227,7 +1179,7 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
       return [student.name, student.studentId, student.email, totalPresent, totalLate, totalAbsent, totalDays, `${attendancePercentage}%`]
     })
     const rows = [
-      ['Name', 'Student ID', 'Email', 'Present Days', 'Late Days', 'Absent Days', 'Total Class Days', 'Attendance'],
+      ['Name', 'Student ID', 'Email', 'Present Sessions', 'Late Sessions', 'Absent Sessions', 'Total Sessions', 'Attendance'],
       ...exportRows,
     ]
 
@@ -1237,7 +1189,7 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
         <body>
           <h2>${session.title} Attendance Report</h2>
           <table>
-            <thead><tr>${['Name', 'Student ID', 'Email', 'Present Days', 'Late Days', 'Absent Days', 'Total Class Days', 'Attendance'].map(cell => `<th>${cell}</th>`).join('')}</tr></thead>
+            <thead><tr>${['Name', 'Student ID', 'Email', 'Present Sessions', 'Late Sessions', 'Absent Sessions', 'Total Sessions', 'Attendance'].map(cell => `<th>${cell}</th>`).join('')}</tr></thead>
             <tbody>${exportRows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody>
           </table>
         </body></html>
@@ -1310,7 +1262,6 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
       .catch(() => emitToast?.('Class finished, but the room reservation could not be released', 'warning'))
   }, [emitToast, isCourseFinished, ownsRoomLock, roomLock])
 
-  const enrolledStudentsForSession = enrolledStudents.filter(profile => profile.enrolledCourses.includes(session.course))
   const handleExportEnrolledStudents = useCallback((format: 'csv' | 'xlsx' | 'pdf') => {
     const rows = [
       ['Student Name', 'Student ID', 'Email', 'Department', 'Section', 'Enrollment Status'],
@@ -1441,7 +1392,7 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
     <div className="teacher-layout" style={{ display: 'grid', gridTemplateColumns: '260px 1fr', minHeight: 'calc(100dvh - 56px)' }}>
       {showAddModal && <AddSessionModal onAdd={handleAddSession} onClose={() => setShowAddModal(false)} />}
 
-      <aside style={{ borderRight: '1px solid var(--color-border)', background: theme === 'light' ? 'linear-gradient(180deg, rgba(255,255,255,0.96), rgba(238,244,255,0.96))' : 'linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(10, 14, 23, 0.92))', padding: '20px 0', display: 'flex', flexDirection: 'column' }}>
+      <aside style={{ borderRight: '1px solid var(--color-border)', background: theme === 'light' ? 'linear-gradient(180deg, rgba(255,250,242,0.98), rgba(241,232,217,0.96))' : 'linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(10, 14, 23, 0.92))', padding: '20px 0', display: 'flex', flexDirection: 'column' }}>
         <div style={{ padding: '0 16px 16px', borderBottom: '1px solid var(--color-border)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
             <p style={{ fontSize: 10, fontFamily: 'var(--font-mono)', color: 'var(--color-muted)', letterSpacing: '0.1em', margin: 0 }}>ACTIVE SESSIONS</p>
@@ -1474,7 +1425,7 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
             ))}
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            {[['Instructor', session.instructor], ['Room', session.room], ['Secret code', session.joinCode || 'Not set'], ['Started', fmtShort(session.startTime)], ['Enrolled', String(session.totalEnrolled)]].map(([label, value]) => (
+            {[['Instructor', session.instructor], ['Room', session.room], ['Secret code', session.joinCode || 'Not set'], ['Started', fmtShort(session.startTime)], ['Enrolled', String(enrolledCount)]].map(([label, value]) => (
               <div key={String(label)}>
                 <div style={{ fontSize: 10, color: 'var(--color-muted)', fontFamily: 'var(--font-mono)', marginBottom: 2 }}>{String(label).toUpperCase()}</div>
                 {label === 'Room' && isEditingRoom ? (
@@ -1487,15 +1438,15 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
           </div>
           <div style={{ marginTop: 18, paddingTop: 14, borderTop: '1px solid var(--color-border)' }}>
             <p style={{ fontSize: 10, fontFamily: 'var(--font-mono)', color: 'var(--color-muted)', letterSpacing: '0.1em', margin: '0 0 10px' }}>ENROLLED STUDENTS</p>
-            {enrolledStudents.filter(profile => profile.enrolledCourses.includes(session.course)).map(profile => (
-              <div key={profile.studentId} style={{ padding: 10, borderRadius: 10, background: theme === 'light' ? 'rgba(255,255,255,0.72)' : 'rgba(15,23,42,0.7)', border: '1px solid var(--color-border)' }}>
+            {enrolledStudentsForSession.map(profile => (
+              <div key={profile.studentId} style={{ padding: 10, borderRadius: 10, background: theme === 'light' ? 'rgba(255,250,242,0.82)' : 'rgba(15,23,42,0.7)', border: '1px solid var(--color-border)' }}>
                 <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--color-text)' }}>{profile.name}</div>
                 <div style={{ fontSize: 11, color: 'var(--color-muted)', marginTop: 3 }}>{profile.studentId}</div>
                 <div style={{ fontSize: 11, color: 'var(--color-subtle)', marginTop: 6 }}>{profile.email}</div>
               </div>
             ))}
-            {!enrolledStudents.some(profile => profile.enrolledCourses.includes(session.course)) && (
-              <div style={{ fontSize: 11, color: 'var(--color-muted)' }}>No student profile linked to this course yet.</div>
+            {!enrolledStudentsForSession.length && (
+              <div style={{ fontSize: 11, color: 'var(--color-muted)' }}>Approved students appear here after they enroll in this course.</div>
             )}
           </div>
         </div>
@@ -1519,7 +1470,7 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
       </aside>
 
       <main style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 20, overflowY: 'auto' }}>
-        <div className="top-panel" style={{ order: -2, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '20px 22px', borderRadius: 24, background: theme === 'light' ? 'linear-gradient(135deg, rgba(255,255,255,0.96), rgba(233,242,255,0.96))' : 'linear-gradient(135deg, rgba(18, 22, 38, 0.96), rgba(15, 18, 30, 0.82))', border: '1px solid var(--color-border)', boxShadow: theme === 'light' ? '0 20px 40px rgba(31,41,55,0.08)' : '0 30px 80px rgba(2, 8, 23, 0.45)' }}>
+        <div className="top-panel" style={{ order: -2, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '20px 22px', borderRadius: 24, background: theme === 'light' ? 'linear-gradient(135deg, rgba(255,250,242,0.98), rgba(241,232,217,0.96))' : 'linear-gradient(135deg, rgba(18, 22, 38, 0.96), rgba(15, 18, 30, 0.82))', border: '1px solid var(--color-border)', boxShadow: theme === 'light' ? '0 20px 40px rgba(31,41,55,0.08)' : '0 30px 80px rgba(2, 8, 23, 0.45)' }}>
           <div>
             <div style={{ fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--color-accent)', letterSpacing: '0.14em', marginBottom: 10 }}>CLASS OPERATIONS</div>
             <h1 style={{ margin: 0, fontSize: 28, lineHeight: 1.1, letterSpacing: '-0.06em' }}>{session.title}</h1>
@@ -1546,7 +1497,7 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
           </div>
           <div style={{ display: 'grid', gap: 10 }}>
             {visibleProblemRequests.map(request => (
-              <div key={request.id} style={{ padding: 12, borderRadius: 12, border: '1px solid var(--color-border)', background: theme === 'light' ? 'rgba(255,255,255,0.78)' : 'rgba(15,23,42,0.68)' }}>
+              <div key={request.id} style={{ padding: 12, borderRadius: 12, border: '1px solid var(--color-border)', background: theme === 'light' ? 'rgba(255,250,242,0.84)' : 'rgba(15,23,42,0.68)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
                   <div><strong>{request.studentName}</strong><div style={{ fontSize: 11, color: 'var(--color-muted)', marginTop: 3 }}>{request.studentId} · {request.course}</div></div>
                   <span className="status-badge active">{request.status}</span>
@@ -1581,7 +1532,7 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
               <button type="button" className="action-button primary" onClick={() => handleExportEnrolledStudents('xlsx')} style={{ padding: '8px 12px', borderRadius: 9 }}>Download Excel</button>
             </div>
           </div>
-          {enrolledStudentsForSession.length ? <div style={{ display: 'grid', gap: 8 }}>{enrolledStudentsForSession.map(student => <div key={student.studentId} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, padding: '10px 12px', borderRadius: 10, border: '1px solid var(--color-border)', flexWrap: 'wrap' }}><span><strong>{student.name}</strong><small style={{ display: 'block', color: 'var(--color-muted)', marginTop: 3 }}>{student.studentId} · {student.email}</small></span><span style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--color-accent)', fontSize: 12 }}>ACTIVE · Section {enrollmentRequests.find(request => request.studentId === student.studentId && request.course === session.course && request.status === 'approved')?.section || session.section || 'A'}<button type="button" className="action-button subtle" onClick={() => onRemoveEnrolledStudent(student.studentId, session.course)} style={{ padding: '5px 8px', borderRadius: 7, color: '#dc2626' }}>Remove</button></span></div>)}</div> : <div style={{ fontSize: 12, color: 'var(--color-muted)' }}>No approved students are enrolled in this course yet.</div>}
+          {enrolledStudentsForSession.length ? <div style={{ display: 'grid', gap: 8 }}>{enrolledStudentsForSession.map(student => <div key={student.studentId} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, padding: '10px 12px', borderRadius: 10, border: '1px solid var(--color-border)', flexWrap: 'wrap' }}><span><strong>{student.name}</strong><small style={{ display: 'block', color: 'var(--color-muted)', marginTop: 3 }}>{student.studentId} · {student.email}</small></span><span style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--color-accent)', fontSize: 12 }}>ACTIVE · Section           {enrollmentRequests.find(request => request.studentId === student.studentId && request.course === session.course && request.status === 'approved')?.section || session.section || 'A'}<button type="button" className="action-button subtle" onClick={() => onRemoveEnrolledStudent(student.studentId, session.course)} style={{ padding: '5px 8px', borderRadius: 7, color: '#dc2626' }}>Remove</button></span></div>)}</div> : <div style={{ fontSize: 12, color: 'var(--color-muted)' }}>Students appear here after their enrollment is approved.</div>}
         </div>}
 
         {showAttendanceSheet && <div className="glass-panel" style={{ borderRadius: 22, padding: 18, borderColor: isCourseFinished ? 'rgba(0,232,122,0.3)' : 'var(--color-border)' }}>
@@ -1598,7 +1549,7 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
             {finishedTotals.length ? (
               <div style={{ display: 'grid', gap: 8 }}>
                 {finishedTotals.map(({ student, present: totalPresent, late: totalLate, absent: totalAbsent, total: totalDays, isEnrolled }) => (
-                  <div key={student.studentId} style={{ display: 'grid', gridTemplateColumns: '1.4fr repeat(4, minmax(70px, 0.6fr))', gap: 10, alignItems: 'center', padding: 12, borderRadius: 12, border: '1px solid var(--color-border)', background: theme === 'light' ? 'rgba(255,255,255,0.78)' : 'rgba(15,23,42,0.68)' }}>
+                  <div key={student.studentId} style={{ display: 'grid', gridTemplateColumns: '1.4fr repeat(4, minmax(70px, 0.6fr))', gap: 10, alignItems: 'center', padding: 12, borderRadius: 12, border: '1px solid var(--color-border)', background: theme === 'light' ? 'rgba(255,250,242,0.84)' : 'rgba(15,23,42,0.68)' }}>
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap' }}>
                         <div style={{ fontSize: 13, fontWeight: 700 }}>{student.name}</div>
@@ -1609,12 +1560,12 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
                     <div><div style={{ fontSize: 10, color: 'var(--color-muted)' }}>Present</div><strong style={{ color: 'var(--color-accent)' }}>{totalPresent}</strong></div>
                     <div><div style={{ fontSize: 10, color: 'var(--color-muted)' }}>Late</div><strong style={{ color: 'var(--color-amber)' }}>{totalLate}</strong></div>
                     <div><div style={{ fontSize: 10, color: 'var(--color-muted)' }}>Absent</div><strong style={{ color: 'var(--color-red)' }}>{totalAbsent}</strong></div>
-                    <div><div style={{ fontSize: 10, color: 'var(--color-muted)' }}>Total days</div><strong>{totalDays}</strong></div>
+                    <div><div style={{ fontSize: 10, color: 'var(--color-muted)' }}>Sessions</div><strong>{totalDays}</strong></div>
                   </div>
                 ))}
               </div>
             ) : (
-              <div style={{ fontSize: 12, color: 'var(--color-muted)' }}>No enrolled students have been linked to this course.</div>
+              <div style={{ fontSize: 12, color: 'var(--color-muted)' }}>Approved students appear here after they enroll in this course.</div>
             )}
           </div>}
 
@@ -1629,7 +1580,7 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
             </div>
             <div style={{ display: 'grid', gap: 8 }}>
               {attendees.slice(0, 6).map(student => (
-                <div key={student.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '9px 10px', borderRadius: 10, border: '1px solid var(--color-border)', background: theme === 'light' ? 'rgba(255,255,255,0.8)' : 'rgba(15,23,42,0.72)' }}>
+                <div key={student.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '9px 10px', borderRadius: 10, border: '1px solid var(--color-border)', background: theme === 'light' ? 'rgba(255,250,242,0.86)' : 'rgba(15,23,42,0.72)' }}>
                   <div>
                     <div style={{ fontSize: 13, fontWeight: 600 }}>{student.name}</div>
                     <div style={{ fontSize: 11, color: 'var(--color-muted)', fontFamily: 'var(--font-mono)' }}>{student.studentId}</div>
@@ -1637,6 +1588,7 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
                   <span style={{ fontSize: 10, fontFamily: 'var(--font-mono)', color: student.status === 'present' ? 'var(--color-accent)' : 'var(--color-amber)', textTransform: 'uppercase' }}>{student.status}</span>
                 </div>
               ))}
+              {!attendees.length && <div style={{ padding: '12px 10px', border: '1px dashed var(--color-border)', borderRadius: 10, color: 'var(--color-muted)', fontSize: 12 }}>Enrolled students will appear after they check in.</div>}
             </div>
           </div>
 
@@ -1678,7 +1630,10 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
             <div style={{ display: 'grid', gap: 14 }}>
               <label style={{ display: 'grid', gap: 7 }}>
                 <span style={{ fontSize: 10, fontFamily: 'var(--font-mono)', color: theme === 'dark' ? 'var(--color-muted)' : '#000000', letterSpacing: '0.08em', fontWeight: 700 }}>STUDENT ID</span>
-                <input value={manualStudentId} onChange={e => setManualStudentId(normalizeStudentId(e.target.value))} style={{ width: '100%', boxSizing: 'border-box', background: theme === 'dark' ? 'rgba(4,10,18,0.72)' : '#f8fafc', border: '1px solid var(--color-border-bright)', color: theme === 'dark' ? 'var(--color-text)' : '#000000', borderRadius: 9, padding: '12px 13px', fontFamily: 'var(--font-mono)', fontSize: 14, fontWeight: 600 }} />
+                <select value={manualStudentId} onChange={e => setManualStudentId(e.target.value)} disabled={!enrolledStudentsForSession.length} style={{ width: '100%', boxSizing: 'border-box', background: theme === 'dark' ? 'rgba(4,10,18,0.72)' : '#f8fafc', border: '1px solid var(--color-border-bright)', color: theme === 'dark' ? 'var(--color-text)' : '#000000', borderRadius: 9, padding: '12px 13px', fontFamily: 'var(--font-mono)', fontSize: 14, fontWeight: 600 }}>
+                  <option value="">{enrolledStudentsForSession.length ? 'Select an enrolled student' : 'No approved students enrolled'}</option>
+                  {enrolledStudentsForSession.map(student => <option key={student.studentId} value={student.studentId}>{student.studentId} · {student.name}</option>)}
+                </select>
               </label>
               <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,0.9fr) minmax(0,1.1fr)', gap: 12 }}>
                 <div style={{ display: 'grid', gap: 7 }}>
@@ -1700,7 +1655,7 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
                   <input value={manualReason} onChange={e => setManualReason(e.target.value)} style={{ width: '100%', boxSizing: 'border-box', minHeight: 48, background: theme === 'dark' ? 'rgba(4,10,18,0.72)' : '#f8fafc', border: '1px solid var(--color-border-bright)', color: theme === 'dark' ? 'var(--color-text)' : '#000000', borderRadius: 9, padding: '11px 12px', fontSize: 12 }} />
                 </label>
               </div>
-              <button onClick={handleManualOverride} className="action-button primary" style={{
+              <button onClick={handleManualOverride} className="action-button primary" disabled={!enrolledStudentsForSession.some(student => normalizeStudentId(student.studentId) === normalizeStudentId(manualStudentId))} style={{
                 width: '100%',
                 minHeight: 44,
                 justifyContent: 'center',
@@ -1766,7 +1721,7 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
 
             <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               {isActive && <div className="pulse-ring" style={{ position: 'absolute', inset: -12, borderRadius: 20, border: '2px solid var(--color-accent)', pointerEvents: 'none' }} />}
-              <div className="qr-shell" style={{ padding: 12, background: theme === 'light' ? 'linear-gradient(145deg, #ffffff, #eaf4ff)' : 'linear-gradient(145deg, rgba(15,23,42,0.96), rgba(9,14,24,0.96))', borderRadius: 18, filter: isActive ? 'none' : 'grayscale(1) opacity(0.5)', transition: 'filter 0.3s', boxShadow: theme === 'light' ? '0 18px 40px rgba(59, 130, 246, 0.18)' : '0 18px 40px rgba(2, 6, 23, 0.45)' }}>
+              <div className="qr-shell" style={{ padding: 12, background: theme === 'light' ? 'linear-gradient(145deg, #fffaf1, #efe5d4)' : 'linear-gradient(145deg, rgba(15,23,42,0.96), rgba(9,14,24,0.96))', borderRadius: 18, filter: isActive ? 'none' : 'grayscale(1) opacity(0.5)', transition: 'filter 0.3s', boxShadow: theme === 'light' ? '0 18px 40px rgba(59, 130, 246, 0.18)' : '0 18px 40px rgba(2, 6, 23, 0.45)' }}>
                 <QRCanvas token={displayedToken} size={220} onReady={c => setQrCanvas(c)} />
               </div>
             </div>
@@ -1857,6 +1812,15 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
                     </div>
                   </div>
                 ))}
+                {!filteredAttendees.length && (
+                  <div style={{ padding: 20, textAlign: 'center', color: 'var(--color-muted)', fontSize: 12 }}>
+                    {enrolledCount === 0
+                      ? 'Approved students will appear here after they enroll in this course.'
+                      : attendees.length
+                        ? 'No check-ins match your current search or filter.'
+                        : 'Enrolled students will appear here after they check in.'}
+                  </div>
+                )}
               </div>
             ) : (
               <div style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -1882,7 +1846,7 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
                         <span style={{ fontSize: 12, fontFamily: 'var(--font-mono)', color }}>{count}</span>
                       </div>
                       <div style={{ height: 4, backgroundColor: 'var(--color-border)', borderRadius: 2, overflow: 'hidden' }}>
-                        <div style={{ height: '100%', width: `${(count / session.totalEnrolled) * 100}%`, backgroundColor: color, borderRadius: 2, transition: 'width 0.5s ease' }} />
+                        <div style={{ height: '100%', width: `${enrolledCount ? (count / enrolledCount) * 100 : 0}%`, backgroundColor: color, borderRadius: 2, transition: 'width 0.5s ease' }} />
                       </div>
                     </div>
                   ))}
@@ -2052,7 +2016,7 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
             { label: 'Present', value: present, color: 'var(--color-accent)', sub: 'on time' },
             { label: 'Late', value: late, color: 'var(--color-amber)', sub: 'after start' },
             { label: 'Absent', value: absent, color: 'var(--color-red)', sub: 'not scanned' },
-            { label: 'Attendance', value: `${attendancePct}%`, color: 'var(--color-purple)', sub: `${total} / ${session.totalEnrolled}` },
+            { label: 'Attendance', value: `${attendancePct}%`, color: 'var(--color-purple)', sub: `${total} / ${enrolledCount} enrolled` },
           ].map(({ label, value, color, sub }) => (
             <div key={label} className="metric-card" style={{ ['--tone' as any]: color }}>
               <div className="metric-label">{label.toUpperCase()}</div>
@@ -2120,7 +2084,7 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
               {automationCards.map(card => (
-                <div key={card.label} style={{ padding: 14, borderRadius: 14, background: theme === 'light' ? 'linear-gradient(180deg, rgba(255,255,255,0.94), rgba(240,245,255,0.92))' : 'linear-gradient(180deg, rgba(17,24,39,0.82), rgba(10,14,23,0.72))', border: '1px solid var(--color-border)' }}>
+                <div key={card.label} style={{ padding: 14, borderRadius: 14, background: theme === 'light' ? 'linear-gradient(180deg, rgba(255,250,242,0.98), rgba(241,232,217,0.94))' : 'linear-gradient(180deg, rgba(17,24,39,0.82), rgba(10,14,23,0.72))', border: '1px solid var(--color-border)' }}>
                   <div style={{ fontSize: 10, fontFamily: 'var(--font-mono)', color: 'var(--color-muted)', letterSpacing: '0.08em', marginBottom: 12 }}>{card.label.toUpperCase()}</div>
                   <div style={{ fontSize: 24, fontWeight: 700, letterSpacing: '-0.05em', color: card.tone, marginBottom: 4 }}>{card.value}</div>
                   <div style={{ fontSize: 11, color: 'var(--color-subtle)', fontFamily: 'var(--font-mono)' }}>{card.detail}</div>
@@ -2139,7 +2103,7 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
             </div>
             <div style={{ display: 'grid', gap: 10 }}>
               {classAgenda.map(slot => (
-                <div key={slot.time} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '10px 12px', borderRadius: 12, background: theme === 'light' ? 'linear-gradient(180deg, rgba(255,255,255,0.96), rgba(240,245,255,0.92))' : 'linear-gradient(180deg, rgba(17,24,39,0.8), rgba(10,14,23,0.72))', border: '1px solid var(--color-border)' }}>
+                <div key={slot.time} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '10px 12px', borderRadius: 12, background: theme === 'light' ? 'linear-gradient(180deg, rgba(255,250,242,0.98), rgba(241,232,217,0.94))' : 'linear-gradient(180deg, rgba(17,24,39,0.8), rgba(10,14,23,0.72))', border: '1px solid var(--color-border)' }}>
                   <div>
                     <div style={{ fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--color-accent)' }}>{slot.time}</div>
                     <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--color-text)' }}>{slot.label}</div>
@@ -2162,7 +2126,7 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
               {campusPulse.map(item => (
-                <div key={item.label} style={{ borderRadius: 14, padding: 14, border: '1px solid var(--color-border)', background: theme === 'light' ? 'linear-gradient(180deg, rgba(255,255,255,0.96), rgba(240,245,255,0.92))' : 'linear-gradient(180deg, rgba(17,24,39,0.8), rgba(10,14,23,0.72))' }}>
+                <div key={item.label} style={{ borderRadius: 14, padding: 14, border: '1px solid var(--color-border)', background: theme === 'light' ? 'linear-gradient(180deg, rgba(255,250,242,0.98), rgba(241,232,217,0.94))' : 'linear-gradient(180deg, rgba(17,24,39,0.8), rgba(10,14,23,0.72))' }}>
                   <div style={{ fontSize: 10, fontFamily: 'var(--font-mono)', color: 'var(--color-muted)', letterSpacing: '0.08em', marginBottom: 8 }}>{item.label.toUpperCase()}</div>
                   <div style={{ fontSize: 24, fontWeight: 700, letterSpacing: '-0.05em', color: item.tone }}>{item.value}</div>
                 </div>
@@ -2180,7 +2144,7 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
             </div>
             <div style={{ display: 'grid', gap: 10 }}>
               {facultyStream.map(person => (
-                <div key={person.name} style={{ padding: '11px 12px', borderRadius: 12, border: '1px solid var(--color-border)', background: theme === 'light' ? 'linear-gradient(180deg, rgba(255,255,255,0.96), rgba(240,245,255,0.92))' : 'linear-gradient(180deg, rgba(17,24,39,0.8), rgba(10,14,23,0.72))' }}>
+                <div key={person.name} style={{ padding: '11px 12px', borderRadius: 12, border: '1px solid var(--color-border)', background: theme === 'light' ? 'linear-gradient(180deg, rgba(255,250,242,0.98), rgba(241,232,217,0.94))' : 'linear-gradient(180deg, rgba(17,24,39,0.8), rgba(10,14,23,0.72))' }}>
                   <div style={{ fontWeight: 600, color: 'var(--color-text)', marginBottom: 4 }}>{person.name}</div>
                   <div style={{ fontSize: 11, color: 'var(--color-muted)', fontFamily: 'var(--font-mono)' }}>{person.note}</div>
                 </div>
@@ -2200,7 +2164,7 @@ function Dashboard({ toggles, onToggle, theme, emitToast, soundEnabled, sessions
             </div>
             <div style={{ display: 'grid', gap: 12 }}>
               {roadmap.map(item => (
-                <div key={item.label} style={{ padding: 12, borderRadius: 12, border: '1px solid var(--color-border)', background: theme === 'light' ? 'linear-gradient(180deg, rgba(255,255,255,0.96), rgba(240,245,255,0.92))' : 'linear-gradient(180deg, rgba(17,24,39,0.8), rgba(10,14,23,0.72))' }}>
+                <div key={item.label} style={{ padding: 12, borderRadius: 12, border: '1px solid var(--color-border)', background: theme === 'light' ? 'linear-gradient(180deg, rgba(255,250,242,0.98), rgba(241,232,217,0.94))' : 'linear-gradient(180deg, rgba(17,24,39,0.8), rgba(10,14,23,0.72))' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
                     <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--color-text)' }}>{item.label}</span>
                     <span style={{ fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--color-accent)' }}>{item.progress}%</span>
@@ -2476,8 +2440,50 @@ function LoginScreen({
   const lightMode = theme === 'light'
 
   return (
-    <div className={`login-screen ${lightMode ? 'light-mode' : 'dark-mode'}`} style={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', background: lightMode ? 'linear-gradient(135deg, #f5f8ff, #eaf2ff 55%, #ffffff)' : 'radial-gradient(circle at top, rgba(0,232,122,0.12), transparent 30%), linear-gradient(135deg, #07130d, #0f172a 55%, #111827)', padding: 24 }}>
-      <div style={{ width: '100%', maxWidth: 440, background: lightMode ? 'rgba(255, 255, 255, 0.94)' : 'rgba(15, 23, 42, 0.82)', border: '1px solid rgba(148,163,184,0.2)', borderRadius: 20, boxShadow: lightMode ? '0 30px 80px rgba(30,64,175,0.14)' : '0 30px 80px rgba(2,6,23,0.55)', overflow: 'hidden' }}>
+    <div className={`login-screen ${lightMode ? 'light-mode' : 'dark-mode'}`}>
+      <div className="login-layout">
+        <section className="login-showcase" aria-label="Attendance portal features">
+          <div className="login-showcase-brand">
+            <span className="login-brand-mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><path d="M14 14h3v3h-3zm5 0h2m-7 5v2m5-4v4h2" />
+              </svg>
+            </span>
+            <span>METROPOLITAN UNIVERSITY<small>Digital attendance portal</small></span>
+          </div>
+
+          <div className="login-showcase-copy">
+            <div className="login-eyebrow"><span /> SMART CAMPUS · AUTUMN 2026</div>
+            <h2>Every class.<br /><span>Accounted for.</span></h2>
+            <p>One secure place for live attendance, rotating QR check-ins, and a smoother campus day.</p>
+          </div>
+
+          <div className="login-live-card">
+            <div className="login-live-card-head">
+              <span><i /> LIVE CLASS SYSTEM</span>
+              <span className="login-live-tag">SECURE · 5 SEC</span>
+            </div>
+            <div className="login-live-card-body">
+              <div className="login-qr-orbit" aria-hidden="true">
+                <span className="login-qr-orbit-inner">
+                  <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><path d="M14 14h3v3h-3zm5 0h2m-7 5v2m5-4v4h2" />
+                  </svg>
+                </span>
+              </div>
+              <div className="login-live-copy"><strong>Check in with confidence</strong><span>Fresh QR codes help keep every session secure.</span></div>
+            </div>
+            <div className="login-live-card-foot"><span>Campus-aware verification</span><span>●&nbsp; System ready</span></div>
+          </div>
+
+          <div className="login-feature-row">
+            <div><span>01</span><strong>Quick</strong><small>Scan and get to class</small></div>
+            <div><span>02</span><strong>Verified</strong><small>Built for your campus</small></div>
+            <div><span>03</span><strong>Connected</strong><small>One portal, every role</small></div>
+          </div>
+        </section>
+
+      <div className="login-card" style={{ width: '100%', maxWidth: 440, background: lightMode ? 'rgba(255, 255, 255, 0.94)' : 'rgba(15, 23, 42, 0.82)', border: '1px solid rgba(148,163,184,0.2)', borderRadius: 20, boxShadow: lightMode ? '0 30px 80px rgba(30,64,175,0.14)' : '0 30px 80px rgba(2,6,23,0.55)', overflow: 'hidden' }}>
         <div style={{ padding: '22px 22px 14px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, marginBottom: 12 }}>
             <img src="/mu-logo.svg" alt="Metropolitan University logo" style={{ width: 140, height: 70, display: 'block', objectFit: 'contain' }} />
@@ -2502,7 +2508,7 @@ function LoginScreen({
             </span>
           </div>
 
-          <div style={{ display: 'grid', gap: 10 }}>
+          <div className="login-role-grid" style={{ display: 'grid', gap: 10 }}>
             {cards.map(item => (
               <button
                 key={item.role}
@@ -2510,14 +2516,12 @@ function LoginScreen({
                 onClick={() => setRole(item.role)}
                 onMouseEnter={e => {
                   if (role !== item.role) {
-                    e.currentTarget.style.background = 'rgba(15, 23, 42, 0.9)'
-                    e.currentTarget.style.transform = 'translateY(-1px)'
+                    e.currentTarget.style.background = 'rgba(67, 82, 155, 0.24)'
                   }
                 }}
                 onMouseLeave={e => {
                   if (role !== item.role) {
                     e.currentTarget.style.background = 'rgba(15, 23, 42, 0.72)'
-                    e.currentTarget.style.transform = 'translateY(0)'
                   }
                 }}
                 onFocus={e => {
@@ -2625,8 +2629,6 @@ function LoginScreen({
             type="submit"
             className={`login-submit ${submitPhase}`}
             disabled={isLoading}
-            onMouseEnter={e => { if (!isLoading) { e.currentTarget.style.filter = 'brightness(0.96)'; e.currentTarget.style.transform = 'translateY(-1px)' } }}
-            onMouseLeave={e => { e.currentTarget.style.filter = 'none'; e.currentTarget.style.transform = 'translateY(0)' }}
             onFocus={e => { e.currentTarget.style.outline = '2px solid rgba(0,232,122,0.85)'; e.currentTarget.style.outlineOffset = '2px' }}
             onBlur={e => { e.currentTarget.style.outline = 'none'; e.currentTarget.style.outlineOffset = '0px' }}
             style={{
@@ -2650,7 +2652,7 @@ function LoginScreen({
           >
             {submitPhase === 'processing' ? (
               <>
-                <span style={{ width: 14, height: 14, borderRadius: '50%', border: '2px solid rgba(255,255,255,0.5)', borderTopColor: '#ffffff', display: 'inline-block', animation: 'spin 0.7s linear infinite' }} />
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 3 5 6v5c0 4 2.8 7.3 7 9 4.2-1.7 7-5 7-9V6l-7-3Z" /><path d="m9 12 2 2 4-4" /></svg>
                 <span>Processing securely...</span>
               </>
             ) : submitPhase === 'success' ? (
@@ -2676,6 +2678,7 @@ function LoginScreen({
           </div>
         </div>
       </div>
+      </div>
     </div>
   )
 }
@@ -2697,12 +2700,12 @@ function TeacherApprovalPanel({ theme, accounts, onApprove }: { theme: 'dark' | 
   const [secret, setSecret] = useState('')
   const [message, setMessage] = useState('')
   const pendingTeachers = accounts.filter(account => account.role === 'teacher' && account.isApproved !== true)
-  const panelBackground = theme === 'light' ? '#ffffff' : 'rgba(15,23,42,0.82)'
+  const panelBackground = theme === 'light' ? '#fffaf1' : 'rgba(15,23,42,0.82)'
   const textColor = theme === 'light' ? '#111827' : '#edf3ff'
   const mutedColor = theme === 'light' ? '#5d6b85' : '#bac5ea'
 
   return (
-    <div style={{ minHeight: '100dvh', padding: 28, background: theme === 'light' ? '#f5f8ff' : '#070b14', color: textColor }}>
+    <div style={{ minHeight: '100dvh', padding: 28, background: theme === 'light' ? '#fbf7ef' : '#070b14', color: textColor }}>
       <div style={{ maxWidth: 900, margin: '0 auto' }}>
         <div style={{ marginBottom: 24 }}>
           <div style={{ fontSize: 10, fontFamily: 'var(--font-mono)', color: 'var(--color-accent)', letterSpacing: '0.12em' }}>AUTHORITY ACCESS</div>
@@ -2721,7 +2724,7 @@ function TeacherApprovalPanel({ theme, accounts, onApprove }: { theme: 'dark' | 
                 <div><div style={{ fontSize: 10, color: mutedColor }}>DESIGNATION</div><strong>{account.designation || 'Not provided'}</strong></div>
               </div>
               <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
-                <input type="password" value={secret} onChange={event => setSecret(event.target.value)} placeholder="Department approval secret" style={{ flex: '1 1 260px', minWidth: 220, background: theme === 'light' ? '#ffffff' : '#0b1220', border: '1px solid var(--color-border)', borderRadius: 9, color: textColor, padding: '10px 12px' }} />
+                <input type="password" value={secret} onChange={event => setSecret(event.target.value)} placeholder="Department approval secret" style={{ flex: '1 1 260px', minWidth: 220, background: theme === 'light' ? '#fffaf1' : '#0b1220', border: '1px solid var(--color-border)', borderRadius: 9, color: textColor, padding: '10px 12px' }} />
                 <button type="button" className="action-button primary" onClick={() => setMessage(onApprove(account.username, secret) ? 'Teacher approved successfully.' : 'Invalid department secret.')}>Approve teacher</button>
               </div>
               {message && <div style={{ color: message.includes('successfully') ? 'var(--color-accent)' : '#fda4af', fontSize: 12 }}>{message}</div>}
@@ -2760,7 +2763,7 @@ function AuthorityOperationsOverview({ users, theme }: { users: ManagedUser[]; t
   const staffVerified = staffFlow.reduce((sum, workflow) => sum + workflow.verified, 0)
   const textColor = theme === 'light' ? '#111827' : '#edf3ff'
   const mutedColor = theme === 'light' ? '#5d6b85' : '#bac5ea'
-  const panelBackground = theme === 'light' ? '#ffffff' : 'rgba(15,23,42,0.82)'
+  const panelBackground = theme === 'light' ? '#fffaf1' : 'rgba(15,23,42,0.82)'
   const panelStyle = { border: '1px solid var(--color-border)', borderRadius: 8, background: panelBackground, padding: 16 }
 
   return (
@@ -2873,51 +2876,6 @@ function AuthorityOperationsOverview({ users, theme }: { users: ManagedUser[]; t
   )
 }
 
-function TeacherStudentsPanel({ theme, token }: { theme: 'dark' | 'light'; token: string }) {
-  const [students, setStudents] = useState<ManagedUser[]>([])
-  const [search, setSearch] = useState('')
-  const [isLoading, setIsLoading] = useState(true)
-  const [error, setError] = useState('')
-  const textColor = theme === 'light' ? '#111827' : '#edf3ff'
-  const mutedColor = theme === 'light' ? '#5d6b85' : '#bac5ea'
-  const panelBackground = theme === 'light' ? '#ffffff' : 'rgba(15,23,42,0.82)'
-
-  useEffect(() => {
-    let active = true
-    setIsLoading(true)
-    fetchTeacherStudents(token)
-      .then(result => { if (active) setStudents(result.students) })
-      .catch(requestError => { if (active) setError(requestError?.message || 'Unable to load registered students.') })
-      .finally(() => { if (active) setIsLoading(false) })
-    return () => { active = false }
-  }, [token])
-
-  const query = search.trim().toLowerCase()
-  const filteredStudents = students.filter(student => !query || [student.name, student.username, student.email, student.studentId, student.department, student.batch].some(value => value?.toLowerCase().includes(query)))
-
-  return (
-    <section style={{ marginBottom: 18, padding: 16, borderRadius: 12, border: '1px solid var(--color-border)', background: panelBackground }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'end', gap: 12, flexWrap: 'wrap', marginBottom: 12 }}>
-        <div><div style={{ fontSize: 10, fontFamily: 'var(--font-mono)', color: 'var(--color-accent)', letterSpacing: '0.12em' }}>STUDENT DIRECTORY</div><h2 style={{ margin: '6px 0 4px', fontSize: 20 }}>Registered students</h2><p style={{ margin: 0, color: mutedColor, fontSize: 12 }}>Read-only student profiles</p></div>
-        <span className="status-badge neutral">{students.length} students</span>
-      </div>
-      <input aria-label="Search registered students" value={search} onChange={event => setSearch(event.target.value)} placeholder="Search student name, ID, username, email, department, or batch" style={{ width: '100%', boxSizing: 'border-box', padding: '10px 12px', border: '1px solid var(--color-border)', borderRadius: 8, background: theme === 'light' ? '#fff' : '#0b1220', color: textColor, marginBottom: 12 }} />
-      {error && <div role="alert" style={{ marginBottom: 10, color: '#fda4af', fontSize: 12 }}>{error}</div>}
-      {isLoading ? <div style={{ color: mutedColor, fontSize: 12 }}>Loading students...</div> : filteredStudents.length ? (
-        <div style={{ display: 'grid', gap: 8 }}>
-          {filteredStudents.map(student => <article key={student.id} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 10, padding: 12, borderRadius: 8, border: '1px solid var(--color-border)', minWidth: 0, overflowWrap: 'anywhere' }}>
-            <div><div style={{ fontSize: 10, color: mutedColor }}>NAME</div><strong>{student.name}</strong></div>
-            <div><div style={{ fontSize: 10, color: mutedColor }}>STUDENT ID</div><span>{student.studentId || '—'}</span></div>
-            <div><div style={{ fontSize: 10, color: mutedColor }}>EMAIL</div><span>{student.email}</span></div>
-            <div><div style={{ fontSize: 10, color: mutedColor }}>DEPARTMENT</div><span>{student.department || '—'}</span></div>
-            <div><div style={{ fontSize: 10, color: mutedColor }}>BATCH</div><span>{student.batch || '—'}</span></div>
-          </article>)}
-        </div>
-      ) : <div style={{ color: mutedColor, padding: 16, textAlign: 'center', border: '1px solid var(--color-border)', borderRadius: 8 }}>No registered students match your search.</div>}
-    </section>
-  )
-}
-
 function AuthorityUsersPanel({ theme, token }: { theme: 'dark' | 'light'; token: string }) {
   const [users, setUsers] = useState<ManagedUser[]>([])
   const [search, setSearch] = useState('')
@@ -2928,7 +2886,7 @@ function AuthorityUsersPanel({ theme, token }: { theme: 'dark' | 'light'; token:
   const [message, setMessage] = useState('')
   const textColor = theme === 'light' ? '#111827' : '#edf3ff'
   const mutedColor = theme === 'light' ? '#5d6b85' : '#bac5ea'
-  const panelBackground = theme === 'light' ? '#ffffff' : 'rgba(15,23,42,0.82)'
+  const panelBackground = theme === 'light' ? '#fffaf1' : 'rgba(15,23,42,0.82)'
 
   useEffect(() => {
     let active = true
@@ -2981,8 +2939,8 @@ function AuthorityUsersPanel({ theme, token }: { theme: 'dark' | 'light'; token:
         </header>
 
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 14 }}>
-          <input aria-label="Search accounts" value={search} onChange={event => setSearch(event.target.value)} placeholder="Search name, username, email, or ID" style={{ flex: '1 1 280px', minWidth: 0, padding: '10px 12px', border: '1px solid var(--color-border)', borderRadius: 8, background: theme === 'light' ? '#fff' : '#0b1220', color: textColor }} />
-          <select aria-label="Filter accounts by role" value={roleFilter} onChange={event => setRoleFilter(event.target.value as typeof roleFilter)} style={{ padding: '10px 12px', border: '1px solid var(--color-border)', borderRadius: 8, background: theme === 'light' ? '#fff' : '#0b1220', color: textColor }}>
+          <input aria-label="Search accounts" value={search} onChange={event => setSearch(event.target.value)} placeholder="Search name, username, email, or ID" style={{ flex: '1 1 280px', minWidth: 0, padding: '10px 12px', border: '1px solid var(--color-border)', borderRadius: 8, background: theme === 'light' ? '#fffaf1' : '#0b1220', color: textColor }} />
+          <select aria-label="Filter accounts by role" value={roleFilter} onChange={event => setRoleFilter(event.target.value as typeof roleFilter)} style={{ padding: '10px 12px', border: '1px solid var(--color-border)', borderRadius: 8, background: theme === 'light' ? '#fffaf1' : '#0b1220', color: textColor }}>
             <option value="all">All roles</option>
             <option value="student">Students</option>
             <option value="teacher">Teachers</option>
@@ -3028,7 +2986,7 @@ function DeptHeadApprovalPanel({ theme, token }: { theme: 'dark' | 'light'; toke
   const [reviewingId, setReviewingId] = useState('')
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
-  const panelBackground = theme === 'light' ? '#ffffff' : 'rgba(15,23,42,0.82)'
+  const panelBackground = theme === 'light' ? '#fffaf1' : 'rgba(15,23,42,0.82)'
   const textColor = theme === 'light' ? '#111827' : '#edf3ff'
   const mutedColor = theme === 'light' ? '#5d6b85' : '#bac5ea'
 
@@ -3074,7 +3032,7 @@ function DeptHeadApprovalPanel({ theme, token }: { theme: 'dark' | 'light'; toke
   }
 
   return (
-    <main style={{ minHeight: '100dvh', padding: 28, background: theme === 'light' ? '#f5f8ff' : '#070b14', color: textColor }}>
+    <main style={{ minHeight: '100dvh', padding: 28, background: theme === 'light' ? '#fbf7ef' : '#070b14', color: textColor }}>
       <div style={{ maxWidth: 900, margin: '0 auto' }}>
         <div style={{ marginBottom: 24 }}>
           <div style={{ fontSize: 10, fontFamily: 'var(--font-mono)', color: 'var(--color-accent)', letterSpacing: '0.12em' }}>DEPARTMENT HEAD</div>
@@ -3254,7 +3212,7 @@ function TeacherProfileEditor({ theme, designation, displayName, profilePhotoUrl
           </div>
           {photoError && <div role="alert" style={{ marginTop: 6, color: '#f43f5e', fontSize: 11 }}>{photoError}</div>}
         </div>
-        <label style={{ display: 'grid', gap: 6, flex: '1 1 260px' }}><span style={{ fontSize: 11, color: 'var(--color-muted)' }}>Designation</span><input value={value} onChange={event => setValue(event.target.value)} placeholder="e.g. Assistant Professor" style={{ background: theme === 'light' ? '#ffffff' : '#0b1220', border: '1px solid var(--color-border)', borderRadius: 9, color: 'var(--color-text)', padding: '10px 12px' }} /></label>
+        <label style={{ display: 'grid', gap: 6, flex: '1 1 260px' }}><span style={{ fontSize: 11, color: 'var(--color-muted)' }}>Designation</span><input value={value} onChange={event => setValue(event.target.value)} placeholder="e.g. Assistant Professor" style={{ background: theme === 'light' ? '#fffaf1' : '#0b1220', border: '1px solid var(--color-border)', borderRadius: 9, color: 'var(--color-text)', padding: '10px 12px' }} /></label>
         <button type="button" className="action-button primary" onClick={() => onSave(value.trim())}>Update designation</button>
       </div>
     </div>
@@ -3304,7 +3262,7 @@ export default function App() {
         name: 'Demo Student',
         studentId: '456-789-012',
         email: 'demo.student@example.com',
-        enrolledCourses: ['CS 4821'],
+        enrolledCourses: [],
         teacherName: 'CSE Department Teacher',
         teacherDepartment: 'CSE',
         teacherOfficeHours: 'Contact instructor',
@@ -3342,49 +3300,49 @@ export default function App() {
   const [opsToggles, setOpsToggles] = useState({ autoRotate: true, alerts: true, broadcast: true })
 
   useEffect(() => {
-    const background = theme === 'light' ? '#f5f8ff' : '#070b14'
+    const background = theme === 'light' ? '#fbf7ef' : '#070b14'
     document.documentElement.style.background = background
     document.body.style.background = background
   }, [theme])
 
   const themeVars = theme === 'dark'
     ? {
-        ['--color-bg' as any]: '#070b14',
-        ['--color-surface' as any]: '#101827',
-        ['--color-surface-2' as any]: '#172033',
-        ['--color-border' as any]: 'rgba(148, 163, 184, 0.18)',
-        ['--color-border-bright' as any]: 'rgba(148, 163, 184, 0.3)',
-        ['--color-accent' as any]: '#00e87a',
-        ['--color-accent-dim' as any]: 'rgba(0, 232, 122, 0.12)',
-        ['--color-accent-glow' as any]: 'rgba(0, 232, 122, 0.42)',
-        ['--color-purple' as any]: '#8b5cf6',
-        ['--color-purple-dim' as any]: 'rgba(139, 92, 246, 0.14)',
-        ['--color-amber' as any]: '#fbbf24',
-        ['--color-red' as any]: '#f43f5e',
-        ['--color-text' as any]: '#edf3ff',
-        ['--color-muted' as any]: '#7d89a9',
-        ['--color-subtle' as any]: '#bac5ea',
-        ['--control-bg' as any]: '#0b1220',
-        ['--control-text' as any]: '#f8fafc',
+        ['--color-bg' as any]: '#080d1b',
+        ['--color-surface' as any]: '#111a31',
+        ['--color-surface-2' as any]: '#1a2645',
+        ['--color-border' as any]: 'rgba(164, 179, 222, 0.19)',
+        ['--color-border-bright' as any]: 'rgba(111, 218, 225, 0.42)',
+        ['--color-accent' as any]: '#55dfd2',
+        ['--color-accent-dim' as any]: 'rgba(85, 223, 210, 0.14)',
+        ['--color-accent-glow' as any]: 'rgba(85, 223, 210, 0.38)',
+        ['--color-purple' as any]: '#b18aff',
+        ['--color-purple-dim' as any]: 'rgba(177, 138, 255, 0.16)',
+        ['--color-amber' as any]: '#ffc36c',
+        ['--color-red' as any]: '#ff6f91',
+        ['--color-text' as any]: '#f4f4ff',
+        ['--color-muted' as any]: '#a0aac8',
+        ['--color-subtle' as any]: '#d0d5f0',
+        ['--control-bg' as any]: '#0c1428',
+        ['--control-text' as any]: '#f4f4ff',
       }
     : {
-        ['--color-bg' as any]: '#f5f8ff',
-        ['--color-surface' as any]: '#ffffff',
-        ['--color-surface-2' as any]: '#eef4ff',
-        ['--color-border' as any]: 'rgba(118, 138, 176, 0.2)',
-        ['--color-border-bright' as any]: 'rgba(91, 117, 168, 0.34)',
-        ['--color-accent' as any]: '#16a34a',
-        ['--color-accent-dim' as any]: 'rgba(22, 163, 74, 0.12)',
-        ['--color-accent-glow' as any]: 'rgba(22, 163, 74, 0.18)',
-        ['--color-purple' as any]: '#5b4ae0',
-        ['--color-purple-dim' as any]: 'rgba(91, 74, 224, 0.12)',
-        ['--color-amber' as any]: '#d97706',
-        ['--color-red' as any]: '#ef4444',
-        ['--color-text' as any]: '#111827',
-        ['--color-muted' as any]: '#5d6b85',
-        ['--color-subtle' as any]: '#334155',
-        ['--control-bg' as any]: '#ffffff',
-        ['--control-text' as any]: '#111827',
+        ['--color-bg' as any]: '#fbf7ef',
+        ['--color-surface' as any]: '#fffaf1',
+        ['--color-surface-2' as any]: '#f1e8d9',
+        ['--color-border' as any]: 'rgba(130, 105, 75, 0.2)',
+        ['--color-border-bright' as any]: 'rgba(8, 137, 155, 0.38)',
+        ['--color-accent' as any]: '#087f8c',
+        ['--color-accent-dim' as any]: 'rgba(8, 127, 140, 0.12)',
+        ['--color-accent-glow' as any]: 'rgba(8, 127, 140, 0.22)',
+        ['--color-purple' as any]: '#7553dc',
+        ['--color-purple-dim' as any]: 'rgba(117, 83, 220, 0.13)',
+        ['--color-amber' as any]: '#b76512',
+        ['--color-red' as any]: '#d84468',
+        ['--color-text' as any]: '#17223b',
+        ['--color-muted' as any]: '#667391',
+        ['--color-subtle' as any]: '#3f4b69',
+        ['--control-bg' as any]: '#fffaf1',
+        ['--control-text' as any]: '#17223b',
       }
 
   const emitToast = useCallback((message: string, tone: 'success' | 'warning' | 'tick' = 'success') => {
@@ -3907,24 +3865,6 @@ export default function App() {
         { id: 'srs', label: 'SRS' },
       ]
 
-  const handleCsvExport = useCallback(() => {
-    const rows = [
-      ['Name', 'Student ID', 'Email', 'Status', 'Check-in Time'],
-      ...INITIAL_ATTENDEES.map(person => [person.name, person.studentId, person.email, person.status, person.checkInTime.toISOString()]),
-    ]
-    const csv = rows.map(row => row.map(value => `"${String(value).replace(/"/g, '""')}"`).join(',')).join('\n')
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
-    const url = URL.createObjectURL(blob)
-    const link = document.createElement('a')
-    link.href = url
-    link.download = 'attendance-report.csv'
-    document.body.appendChild(link)
-    link.click()
-    link.remove()
-    URL.revokeObjectURL(url)
-    emitToast('CSV exported')
-  }, [emitToast])
-
   const handleGenerateReport = useCallback(() => {
     setReportOpen(true)
     emitToast('Report generated')
@@ -3969,7 +3909,7 @@ export default function App() {
 
   return (
     <div className={`app-shell ${theme === 'light' ? 'light-mode' : 'dark-mode'}`} style={{ ...themeVars, minHeight: '100dvh', backgroundColor: 'var(--color-bg)', color: 'var(--color-text)', fontFamily: 'var(--font-display)' }}>
-      <header className="topbar" style={{ borderBottom: '1px solid var(--color-border)', padding: '0 24px', height: 56, display: isLoggedIn ? 'flex' : 'none', alignItems: 'center', justifyContent: 'space-between', backgroundColor: theme === 'dark' ? 'rgba(8, 12, 20, 0.96)' : 'rgba(255, 255, 255, 0.72)', backdropFilter: 'blur(20px)', position: 'sticky', top: 0, zIndex: 50 }}>
+      <header className={`topbar ${isLoggedIn ? '' : 'topbar-hidden'}`} style={{ borderBottom: '1px solid var(--color-border)', padding: '0 24px', height: 56, display: isLoggedIn ? 'flex' : 'none', alignItems: 'center', justifyContent: 'space-between', backgroundColor: theme === 'dark' ? 'rgba(8, 12, 20, 0.96)' : 'rgba(255, 250, 242, 0.82)', backdropFilter: 'blur(20px)', position: 'sticky', top: 0, zIndex: 50 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <div className="brand-mark" style={{ width: 32, height: 32, background: 'linear-gradient(135deg, var(--color-accent), #7c6af7)', borderRadius: 10, display: 'grid', placeItems: 'center', flexShrink: 0, boxShadow: '0 0 25px rgba(0, 232, 122, 0.35)' }}>
             <svg width="17" height="17" viewBox="0 0 16 16" fill="none">
@@ -4002,7 +3942,7 @@ export default function App() {
         </div>
       </header>
 
-      {isLoggedIn && <nav aria-label="Main navigation" style={{ position: 'sticky', top: 56, zIndex: 49, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '8px 24px', borderBottom: '1px solid var(--color-border)', background: theme === 'dark' ? 'rgba(8, 12, 20, 0.94)' : 'rgba(255, 255, 255, 0.94)', backdropFilter: 'blur(16px)', flexWrap: 'wrap' }}>
+      {isLoggedIn && <nav aria-label="Main navigation" style={{ position: 'sticky', top: 56, zIndex: 49, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '8px 24px', borderBottom: '1px solid var(--color-border)', background: theme === 'dark' ? 'rgba(8, 12, 20, 0.94)' : 'rgba(255, 250, 242, 0.92)', backdropFilter: 'blur(16px)', flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, overflowX: 'auto', maxWidth: '100%' }}>
           {navItems.map(item => (
             <button key={item.id} type="button" className="action-button subtle" aria-current={routeView === item.id ? 'page' : undefined} onClick={() => handleNavClick(item.id)} style={{ whiteSpace: 'nowrap', borderColor: routeView === item.id ? 'var(--color-accent)' : undefined, color: routeView === item.id ? 'var(--color-accent)' : undefined }}>
@@ -4011,10 +3951,7 @@ export default function App() {
           ))}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-          {role === 'teacher' && <>
-            <button type="button" className="action-button subtle" onClick={handleCsvExport}>Export CSV</button>
-            <button type="button" className="action-button subtle" onClick={handleGenerateReport}>Report</button>
-          </>}
+          {role === 'teacher' && <button type="button" className="action-button subtle" onClick={handleGenerateReport}>Report</button>}
           <button type="button" className="action-button subtle" aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} onClick={() => setTheme(current => current === 'dark' ? 'light' : 'dark')}>
             {theme === 'dark' ? 'Light mode' : 'Dark mode'}
           </button>
@@ -4024,7 +3961,7 @@ export default function App() {
 
       {reportOpen && (
         <div style={{ position: 'fixed', inset: 0, zIndex: 90, backgroundColor: theme === 'light' ? 'rgba(148, 163, 184, 0.28)' : 'rgba(2,6,23,0.72)', backdropFilter: 'blur(8px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }} onClick={e => { if (e.target === e.currentTarget) setReportOpen(false) }}>
-          <div style={{ width: '100%', maxWidth: 600, background: theme === 'light' ? 'linear-gradient(180deg, rgba(255,255,255,0.98), rgba(239,245,255,0.96))' : 'linear-gradient(180deg, rgba(17,24,39,0.98), rgba(9,14,24,0.96))', border: '1px solid var(--color-border)', borderRadius: 20, overflow: 'hidden', boxShadow: theme === 'light' ? '0 28px 80px rgba(15,23,42,0.14)' : '0 28px 80px rgba(2,6,23,0.72)' }}>
+          <div style={{ width: '100%', maxWidth: 600, background: theme === 'light' ? 'linear-gradient(180deg, rgba(255,250,242,0.98), rgba(241,232,217,0.96))' : 'linear-gradient(180deg, rgba(17,24,39,0.98), rgba(9,14,24,0.96))', border: '1px solid var(--color-border)', borderRadius: 20, overflow: 'hidden', boxShadow: theme === 'light' ? '0 28px 80px rgba(15,23,42,0.14)' : '0 28px 80px rgba(2,6,23,0.72)' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '18px 20px', borderBottom: '1px solid var(--color-border)' }}>
               <div>
                 <div style={{ fontSize: 10, fontFamily: 'var(--font-mono)', color: 'var(--color-accent)', letterSpacing: '0.12em' }}>REPORT SUMMARY</div>
@@ -4040,7 +3977,7 @@ export default function App() {
                 { label: 'Late', value: '7', tone: 'var(--color-amber)' },
                 { label: 'Pending', value: '11', tone: 'var(--color-red)' },
               ].map(item => (
-                <div key={item.label} style={{ borderRadius: 14, padding: 14, border: '1px solid var(--color-border)', background: theme === 'light' ? 'linear-gradient(180deg, rgba(255,255,255,0.96), rgba(240,245,255,0.92))' : 'linear-gradient(180deg, rgba(17,24,39,0.82), rgba(10,14,23,0.7))' }}>
+                <div key={item.label} style={{ borderRadius: 14, padding: 14, border: '1px solid var(--color-border)', background: theme === 'light' ? 'linear-gradient(180deg, rgba(255,250,242,0.98), rgba(241,232,217,0.94))' : 'linear-gradient(180deg, rgba(17,24,39,0.82), rgba(10,14,23,0.7))' }}>
                   <div style={{ fontSize: 10, fontFamily: 'var(--font-mono)', color: 'var(--color-muted)', letterSpacing: '0.08em', marginBottom: 10 }}>{item.label.toUpperCase()}</div>
                   <div style={{ fontSize: 24, fontWeight: 700, letterSpacing: '-0.05em', color: item.tone }}>{item.value}</div>
                 </div>
@@ -4048,7 +3985,7 @@ export default function App() {
             </div>
 
             <div style={{ padding: '0 20px 20px', display: 'grid', gridTemplateColumns: '1.1fr 0.9fr', gap: 16 }}>
-              <div style={{ borderRadius: 14, border: '1px solid var(--color-border)', background: theme === 'light' ? 'linear-gradient(180deg, rgba(255,255,255,0.96), rgba(240,245,255,0.92))' : 'rgba(15, 23, 42, 0.72)', padding: 16 }}>
+              <div style={{ borderRadius: 14, border: '1px solid var(--color-border)', background: theme === 'light' ? 'linear-gradient(180deg, rgba(255,250,242,0.98), rgba(241,232,217,0.94))' : 'rgba(15, 23, 42, 0.72)', padding: 16 }}>
                 <div style={{ fontSize: 10, fontFamily: 'var(--font-mono)', color: 'var(--color-muted)', letterSpacing: '0.08em', marginBottom: 10 }}>KEY NOTES</div>
                 <ul style={{ margin: 0, paddingLeft: 18, color: theme === 'light' ? '#334155' : 'var(--color-subtle)', lineHeight: 1.8, fontSize: 13 }}>
                   <li>Attendance coverage remains strong with a consistent late-arrival pattern.</li>
@@ -4057,7 +3994,7 @@ export default function App() {
                 </ul>
               </div>
 
-              <div style={{ borderRadius: 14, border: '1px solid var(--color-border)', background: theme === 'light' ? 'linear-gradient(180deg, rgba(255,255,255,0.96), rgba(240,245,255,0.92))' : 'rgba(15, 23, 42, 0.72)', padding: 16 }}>
+              <div style={{ borderRadius: 14, border: '1px solid var(--color-border)', background: theme === 'light' ? 'linear-gradient(180deg, rgba(255,250,242,0.98), rgba(241,232,217,0.94))' : 'rgba(15, 23, 42, 0.72)', padding: 16 }}>
                 <div style={{ fontSize: 10, fontFamily: 'var(--font-mono)', color: 'var(--color-muted)', letterSpacing: '0.08em', marginBottom: 10 }}>SESSION SNAPSHOT</div>
                 <div style={{ display: 'grid', gap: 8 }}>
                   {[
@@ -4111,7 +4048,6 @@ export default function App() {
       ) : routeView === 'dashboard' ? (
         <>
           {role === 'teacher' && <TeacherProfileEditor theme={theme} designation={teacherDesignation} displayName={authenticatedTeacherName} profilePhotoUrl={teacherProfilePhotoUrl} onPhotoChange={updateTeacherProfilePhoto} onSave={updateTeacherDesignation} />}
-          {role === 'teacher' && <TeacherStudentsPanel theme={theme} token={teacherToken} />}
           <Dashboard toggles={opsToggles} onToggle={handleOpsToggle} theme={theme} emitToast={emitToast} soundEnabled={soundEnabled} sessions={courseCatalog} onSessionsChange={setCourseCatalog} enrolledStudents={[studentProfile]} instructorName={loggedInTeacherName} canApproveCourseRequests={role === 'teacher'} problemRequests={problemRequests} enrollmentRequests={enrollmentRequests} onReviewEnrollment={handleReviewEnrollment} onRemoveEnrolledStudent={handleRemoveEnrolledStudent} onSessionStateChange={handleSessionStateChange} />
         </>
       ) : routeView === 'student' ? (

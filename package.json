@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "concurrently --kill-others \"npm run server:start\" \"vite --host 0.0.0.0 --port 3003 --strictPort\"",
-    "dev": "vite --host 0.0.0.0 --port 3003",
+    "dev": "concurrently --kill-others \"npm run server:start\" \"vite --host 0.0.0.0 --port 3003 --strictPort\"",
     "server:start": "cross-env PORT=3002 node server/index.js",
     "build": "vite build"
   },

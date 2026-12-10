@@ -42,7 +42,7 @@ html, body, #root {
 
 .login-screen.light-mode input,
 .login-screen.light-mode select {
-  background: #ffffff !important;
+  background: #fffaf1 !important;
   color: #10213f !important;
 }
 
@@ -107,7 +107,7 @@ textarea { font: inherit; }
 }
 
 .app-shell.light-mode {
-  --control-bg: #ffffff;
+  --control-bg: #fffaf1;
   --control-text: #111827;
 }
 
@@ -136,7 +136,7 @@ textarea { font: inherit; }
 .app-shell.light-mode input,
 .app-shell.light-mode textarea,
 .app-shell.light-mode option {
-  background-color: #ffffff !important;
+  background-color: #fffaf1 !important;
   color: #111827 !important;
 }
 
@@ -489,7 +489,7 @@ textarea { font: inherit; }
 }
 
 .app-shell.light-mode {
-  background: #ffffff;
+  background: #fbf7ef;
   background-image:
     radial-gradient(circle at top left, rgba(34, 197, 94, 0.09), transparent 24%),
     radial-gradient(circle at top right, rgba(99, 102, 241, 0.08), transparent 26%);
@@ -505,7 +505,7 @@ textarea { font: inherit; }
 }
 
 .app-shell.light-mode .topbar {
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 250, 242, 0.86);
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
 }
 
@@ -552,23 +552,23 @@ textarea { font: inherit; }
 .app-shell.light-mode .ai-item,
 .app-shell.light-mode .leader-row,
 .app-shell.light-mode .control-button {
-  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(241,247,255,0.94));
+  background: linear-gradient(180deg, rgba(255,250,242,0.98), rgba(242,234,220,0.96));
   border-color: rgba(148, 163, 184, 0.18);
   box-shadow: 0 18px 36px rgba(15, 23, 42, 0.07);
 }
 
 .app-shell.light-mode .top-panel {
-  background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(233,242,255,0.94));
+  background: linear-gradient(135deg, rgba(255,250,242,0.97), rgba(241,231,214,0.95));
   border-color: rgba(148, 163, 184, 0.2);
 }
 
 .app-shell.light-mode .hero-strip {
-  background: linear-gradient(135deg, rgba(255,255,255,0.97), rgba(240,245,255,0.92));
+  background: linear-gradient(135deg, rgba(255,250,242,0.97), rgba(244,235,222,0.95));
 }
 
 .app-shell.light-mode .route-badge,
 .app-shell.light-mode .feature-chip {
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 250, 242, 0.88);
   border-color: rgba(148, 163, 184, 0.16);
   color: var(--color-subtle);
 }
@@ -593,7 +593,7 @@ textarea { font: inherit; }
 }
 
 .app-shell.light-mode .action-button.subtle {
-  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(240,245,255,0.96));
+  background: linear-gradient(180deg, rgba(255,250,242,0.98), rgba(243,234,220,0.96));
   border-color: rgba(148, 163, 184, 0.25);
   color: #0f172a;
   box-shadow: 0 10px 20px rgba(15, 23, 42, 0.06);
@@ -805,7 +805,7 @@ textarea { font: inherit; }
 
 .app-shell.light-mode .intel-card,
 .app-shell.light-mode .command-tile {
-  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(240,245,255,0.96));
+  background: linear-gradient(180deg, rgba(255,250,242,0.98), rgba(243,234,220,0.96));
   border-color: rgba(148, 163, 184, 0.22);
   box-shadow: 0 18px 32px rgba(15, 23, 42, 0.08);
 }
@@ -1340,3 +1340,1142 @@ textarea { font: inherit; }
 
 .scanner-permission { display: flex; gap: 8px; align-items: center; justify-content: center; }
 .scanner-permission button { background: var(--color-accent); color: #000; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+
+.login-screen {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(20px, 5vw, 72px);
+  background:
+    radial-gradient(ellipse at 18% 18%, rgba(0, 232, 122, 0.13), transparent 34%),
+    radial-gradient(ellipse at 84% 82%, rgba(139, 92, 246, 0.14), transparent 34%),
+    #070b14;
+}
+
+.login-screen::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  content: '';
+  mask-image: linear-gradient(90deg, black, transparent 80%);
+}
+
+.login-screen.light-mode {
+  background:
+    radial-gradient(ellipse at 18% 18%, rgba(22, 163, 74, 0.11), transparent 34%),
+    radial-gradient(ellipse at 84% 82%, rgba(91, 74, 224, 0.09), transparent 34%),
+    #f3f7fd;
+}
+
+.login-layout {
+  display: grid;
+  width: min(1120px, 100%);
+  grid-template-columns: minmax(0, 1fr) minmax(380px, 460px);
+  align-items: center;
+  gap: clamp(36px, 7vw, 92px);
+}
+
+.login-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  color: #edf3ff;
+}
+
+.login-showcase-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #edf3ff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.login-showcase-brand small {
+  display: block;
+  margin-top: 4px;
+  color: #96a4bf;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.login-brand-mark {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(122, 247, 186, 0.35);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(122, 247, 186, 0.2), rgba(177, 146, 255, 0.16));
+  color: #7af7ba;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.login-showcase-copy {
+  max-width: 570px;
+}
+
+.login-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #a7b6cf;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+.login-eyebrow > span,
+.login-live-card-head i {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #7af7ba;
+  box-shadow: 0 0 16px rgba(122, 247, 186, 0.8);
+}
+
+.login-showcase-copy h2 {
+  margin: 18px 0 14px;
+  color: #f3f7ff;
+  font-size: clamp(42px, 5.2vw, 68px);
+  font-weight: 600;
+  letter-spacing: -0.075em;
+  line-height: 0.98;
+}
+
+.login-showcase-copy h2 span {
+  color: #91e8c1;
+}
+
+.login-showcase-copy p {
+  max-width: 440px;
+  margin: 0;
+  color: #aab6cb;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.login-live-card {
+  max-width: 470px;
+  padding: 17px 19px 14px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(18, 28, 44, 0.92), rgba(12, 19, 32, 0.88));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px);
+}
+
+.login-live-card-head,
+.login-live-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #aab6cb;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.login-live-card-head > span:first-child,
+.login-live-card-foot > span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.login-live-tag {
+  padding: 5px 8px;
+  border: 1px solid rgba(122, 247, 186, 0.2);
+  border-radius: 999px;
+  background: rgba(122, 247, 186, 0.07);
+  color: #91e8c1;
+}
+
+.login-live-card-body {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 23px 4px;
+}
+
+.login-qr-orbit {
+  display: grid;
+  width: 68px;
+  height: 68px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(122, 247, 186, 0.35);
+  border-radius: 22px;
+  background: radial-gradient(circle, rgba(122, 247, 186, 0.16), rgba(122, 247, 186, 0.025) 70%);
+  color: #9af7c4;
+  box-shadow: 0 0 32px rgba(122, 247, 186, 0.1), inset 0 0 18px rgba(122, 247, 186, 0.08);
+}
+
+.login-qr-orbit-inner {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(122, 247, 186, 0.22);
+  border-radius: 14px;
+  background: rgba(7, 11, 20, 0.7);
+}
+
+.login-live-copy strong,
+.login-live-copy span {
+  display: block;
+}
+
+.login-live-copy strong {
+  color: #f3f7ff;
+  font-size: 15px;
+  letter-spacing: -0.025em;
+}
+
+.login-live-copy span {
+  max-width: 250px;
+  margin-top: 6px;
+  color: #aab6cb;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.login-live-card-foot {
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.13);
+  color: #8795ad;
+  font-size: 9px;
+  letter-spacing: 0.02em;
+}
+
+.login-live-card-foot > span:last-child {
+  color: #91e8c1;
+}
+
+.login-feature-row {
+  display: grid;
+  max-width: 470px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.login-feature-row > div {
+  display: grid;
+  gap: 5px;
+}
+
+.login-feature-row > div > span {
+  color: #7af7ba;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.login-feature-row strong {
+  color: #e8eef9;
+  font-size: 12px;
+}
+
+.login-feature-row small {
+  color: #8795ad;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.login-card {
+  max-width: 460px !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(20px);
+}
+
+.login-screen.dark-mode .login-card {
+  background: linear-gradient(155deg, rgba(19, 28, 44, 0.97), rgba(10, 16, 28, 0.96)) !important;
+}
+
+.login-screen.light-mode .login-card {
+  background: rgba(255, 255, 255, 0.94) !important;
+  box-shadow: 0 30px 80px rgba(30, 64, 110, 0.14), inset 0 1px 0 #fff !important;
+}
+
+.login-screen.light-mode .login-showcase,
+.login-screen.light-mode .login-showcase-brand,
+.login-screen.light-mode .login-showcase-copy h2,
+.login-screen.light-mode .login-feature-row strong {
+  color: #15263e !important;
+}
+
+.login-screen.light-mode .login-showcase-brand small,
+.login-screen.light-mode .login-showcase-copy p,
+.login-screen.light-mode .login-feature-row small {
+  color: #586b86 !important;
+}
+
+.login-screen.light-mode .login-showcase-copy h2 span,
+.login-screen.light-mode .login-eyebrow,
+.login-screen.light-mode .login-feature-row > div > span {
+  color: #16875a !important;
+}
+
+.login-screen.light-mode .login-live-card {
+  border-color: rgba(91, 117, 168, 0.18);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(234, 242, 253, 0.9));
+  box-shadow: 0 20px 44px rgba(30, 64, 110, 0.1), inset 0 1px 0 #fff;
+}
+
+.login-screen.light-mode .login-live-card-head,
+.login-screen.light-mode .login-live-card-foot,
+.login-screen.light-mode .login-live-copy span {
+  color: #586b86 !important;
+}
+
+.login-screen.light-mode .login-live-copy strong {
+  color: #15263e !important;
+}
+
+.login-screen.light-mode .login-live-tag {
+  color: #16875a;
+}
+
+.login-role-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.login-role-grid > button {
+  min-height: 65px;
+}
+
+.login-screen.light-mode .login-role-grid > button {
+  background: #f7f9fc !important;
+  border-color: rgba(91, 117, 168, 0.2) !important;
+  color: #23354d !important;
+}
+
+.login-screen.light-mode .login-role-grid > button[style*="rgba(0,232,122,0.08)"] {
+  background: linear-gradient(135deg, rgba(22, 163, 74, 0.11), rgba(91, 74, 224, 0.06)) !important;
+  border-color: rgba(22, 163, 74, 0.38) !important;
+}
+
+@media (max-width: 920px) {
+  .login-layout {
+    max-width: 540px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .login-showcase {
+    gap: 22px;
+  }
+
+  .login-showcase-copy h2 {
+    font-size: clamp(40px, 9vw, 58px);
+  }
+}
+
+@media (max-width: 560px) {
+  .login-screen {
+    padding: 18px 14px;
+  }
+
+  .login-layout {
+    gap: 20px;
+  }
+
+  .login-showcase {
+    gap: 16px;
+  }
+
+  .login-showcase-copy h2 {
+    margin: 12px 0 8px;
+    font-size: 40px;
+  }
+
+  .login-showcase-copy p {
+    font-size: 13px;
+  }
+
+  .login-live-card {
+    padding: 14px;
+  }
+
+  .login-live-card-body {
+    gap: 12px;
+    padding: 16px 2px;
+  }
+
+  .login-qr-orbit {
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+  }
+
+  .login-qr-orbit-inner {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+
+  .login-feature-row {
+    gap: 8px;
+  }
+
+  .login-feature-row small {
+    font-size: 9px;
+  }
+
+  .login-card {
+    border-radius: 20px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-screen *,
+  .login-screen *::before,
+  .login-screen *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.app-shell .topbar-hidden {
+  display: none !important;
+}
+
+.app-shell {
+  min-height: 100dvh;
+  isolation: isolate;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+.app-shell .topbar {
+  border-bottom-color: rgba(148, 163, 184, 0.14) !important;
+  box-shadow: 0 12px 34px rgba(2, 6, 23, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(22px) saturate(145%);
+}
+
+.app-shell .brand-mark {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 26px rgba(0, 232, 122, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+.app-shell > nav[aria-label="Main navigation"] {
+  border-bottom-color: rgba(148, 163, 184, 0.13) !important;
+  box-shadow: 0 10px 28px rgba(2, 6, 23, 0.12);
+  backdrop-filter: blur(22px) saturate(145%);
+}
+
+.app-shell > nav[aria-label="Main navigation"] button.action-button {
+  min-height: 36px;
+  border-radius: 11px;
+}
+
+.app-shell > nav[aria-label="Main navigation"] button[aria-current="page"] {
+  border-color: rgba(122, 247, 186, 0.4) !important;
+  background: linear-gradient(135deg, rgba(122, 247, 186, 0.14), rgba(177, 146, 255, 0.1)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 20px rgba(122, 247, 186, 0.08);
+}
+
+.app-shell.light-mode > nav[aria-label="Main navigation"] button[aria-current="page"] {
+  background: linear-gradient(135deg, rgba(22, 163, 74, 0.11), rgba(91, 74, 224, 0.07)) !important;
+  box-shadow: 0 6px 18px rgba(30, 64, 110, 0.08);
+}
+
+.app-shell .action-button {
+  border-radius: 11px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, filter 0.18s ease;
+}
+
+.app-shell .action-button:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+.app-shell .action-button:focus-visible,
+.app-shell button:focus-visible,
+.app-shell input:focus-visible,
+.app-shell select:focus-visible,
+.app-shell textarea:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.app-shell .glass-panel,
+.app-shell .metric-card,
+.app-shell .intel-card,
+.app-shell .command-tile,
+.app-shell .ops-card {
+  border-radius: 18px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.app-shell .glass-panel:hover,
+.app-shell .metric-card:hover,
+.app-shell .intel-card:hover,
+.app-shell .command-tile:hover,
+.app-shell .ops-card:hover {
+  border-color: rgba(122, 247, 186, 0.24);
+  box-shadow: 0 22px 48px rgba(2, 6, 23, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.app-shell.light-mode .glass-panel:hover,
+.app-shell.light-mode .metric-card:hover,
+.app-shell.light-mode .intel-card:hover,
+.app-shell.light-mode .command-tile:hover,
+.app-shell.light-mode .ops-card:hover {
+  border-color: rgba(22, 163, 74, 0.24);
+  box-shadow: 0 20px 42px rgba(30, 64, 110, 0.1);
+}
+
+.app-shell input,
+.app-shell select,
+.app-shell textarea {
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.app-shell input:focus,
+.app-shell select:focus,
+.app-shell textarea:focus {
+  border-color: var(--color-accent) !important;
+  box-shadow: 0 0 0 3px var(--color-accent-dim);
+}
+
+.app-shell > main {
+  min-height: calc(100dvh - 112px) !important;
+  padding: clamp(22px, 3.2vw, 42px) !important;
+  background: transparent !important;
+}
+
+.app-shell > main h1 {
+  font-size: clamp(26px, 3vw, 34px) !important;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+}
+
+.app-shell > main section {
+  border-radius: 18px !important;
+  box-shadow: 0 16px 38px rgba(2, 6, 23, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.app-shell.dark-mode > main section {
+  border-color: rgba(148, 163, 184, 0.17) !important;
+  background: linear-gradient(145deg, rgba(18, 27, 43, 0.96), rgba(10, 16, 28, 0.94)) !important;
+}
+
+.app-shell.light-mode > main section {
+  border-color: rgba(118, 138, 176, 0.2) !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(241, 246, 253, 0.96)) !important;
+  box-shadow: 0 14px 32px rgba(30, 64, 110, 0.08);
+}
+
+.student-dashboard {
+  width: min(1540px, 100%);
+  margin: 0 auto;
+  padding: clamp(18px, 2.8vw, 36px) !important;
+  gap: clamp(14px, 1.8vw, 22px) !important;
+}
+
+.student-dashboard > .glass-panel {
+  border-radius: 22px !important;
+}
+
+.student-dashboard > .glass-panel:first-of-type {
+  box-shadow: 0 24px 58px rgba(2, 6, 23, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.teacher-layout {
+  grid-template-columns: minmax(248px, 276px) minmax(0, 1fr) !important;
+  min-height: calc(100dvh - 112px) !important;
+  gap: 16px;
+  padding: 16px;
+}
+
+.teacher-layout > aside {
+  position: sticky;
+  top: 126px;
+  align-self: start;
+  height: calc(100dvh - 142px);
+  overflow: auto;
+  border: 1px solid var(--color-border) !important;
+  border-right: 1px solid var(--color-border) !important;
+  border-radius: 20px;
+  box-shadow: 0 18px 42px rgba(2, 6, 23, 0.18);
+  scrollbar-gutter: stable;
+}
+
+.teacher-layout > main {
+  min-width: 0;
+  padding: 4px !important;
+  gap: 18px !important;
+}
+
+.teacher-layout .top-panel {
+  border-radius: 22px !important;
+}
+
+.teacher-layout .qr-shell {
+  border-radius: 20px;
+  box-shadow: 0 18px 42px rgba(2, 6, 23, 0.2);
+}
+
+.teacher-layout > aside button:not(.action-button) {
+  transition: transform 0.18s ease, background-color 0.18s ease, outline-color 0.18s ease;
+}
+
+.teacher-layout > aside button:not(.action-button):hover {
+  transform: translateX(2px);
+}
+
+.app-shell.light-mode .teacher-layout > aside {
+  box-shadow: 0 16px 36px rgba(30, 64, 110, 0.08);
+}
+
+@media (max-width: 920px) {
+  .teacher-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    padding: 12px;
+  }
+
+  .teacher-layout > aside {
+    position: static;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell > main {
+    padding: 18px 14px !important;
+  }
+
+  .student-dashboard {
+    padding: 14px !important;
+  }
+
+  .student-dashboard > .glass-panel {
+    border-radius: 18px !important;
+    padding: 16px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell *,
+  .app-shell *::before,
+  .app-shell *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes aurora-drift {
+  0%, 100% { transform: translate3d(-2%, -1%, 0) scale(1); }
+  50% { transform: translate3d(2%, 2%, 0) scale(1.08); }
+}
+
+@keyframes page-arrive {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes card-arrive {
+  from { opacity: 0; transform: translateY(10px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes float-gently {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.app-shell {
+  position: relative;
+  background-color: var(--color-bg) !important;
+  background-attachment: fixed;
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgba(77, 212, 199, 0.13), transparent 34%),
+    radial-gradient(ellipse at 90% 12%, rgba(142, 112, 246, 0.13), transparent 30%),
+    linear-gradient(rgba(132, 160, 197, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(132, 160, 197, 0.025) 1px, transparent 1px) !important;
+  background-size: auto, auto, 36px 36px, 36px 36px;
+}
+
+.app-shell::before {
+  position: fixed;
+  z-index: -1;
+  top: -18rem;
+  left: 18%;
+  width: min(76vw, 900px);
+  height: 38rem;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(77, 212, 199, 0.1), rgba(142, 112, 246, 0.06) 42%, transparent 72%);
+  filter: blur(30px);
+  content: '';
+  pointer-events: none;
+  animation: aurora-drift 22s ease-in-out infinite;
+}
+
+.app-shell.light-mode {
+  background-image:
+    radial-gradient(ellipse at 10% 0%, rgba(15, 159, 143, 0.09), transparent 34%),
+    radial-gradient(ellipse at 90% 8%, rgba(112, 85, 223, 0.075), transparent 32%),
+    linear-gradient(rgba(72, 101, 145, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(72, 101, 145, 0.035) 1px, transparent 1px) !important;
+}
+
+.app-shell.dark-mode .topbar,
+.app-shell.dark-mode > nav[aria-label="Main navigation"] {
+  background: rgba(7, 17, 31, 0.82) !important;
+  border-color: rgba(155, 181, 216, 0.14) !important;
+  box-shadow: 0 14px 36px rgba(2, 8, 20, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+}
+
+.app-shell.light-mode .topbar,
+.app-shell.light-mode > nav[aria-label="Main navigation"] {
+  background: rgba(255, 250, 242, 0.9) !important;
+  border-color: rgba(91, 117, 158, 0.16) !important;
+  box-shadow: 0 12px 30px rgba(34, 55, 91, 0.08), inset 0 1px 0 rgba(255, 250, 242, 0.9);
+}
+
+.app-shell.dark-mode .glass-panel,
+.app-shell.dark-mode .metric-card,
+.app-shell.dark-mode .intel-card,
+.app-shell.dark-mode .command-tile,
+.app-shell.dark-mode .mini-stat-box,
+.app-shell.dark-mode .token-box,
+.app-shell.dark-mode .smart-box,
+.app-shell.dark-mode .ops-card,
+.app-shell.dark-mode .ai-item,
+.app-shell.dark-mode .leader-row,
+.app-shell.dark-mode .alert-item,
+.app-shell.dark-mode .watch-item,
+.app-shell.dark-mode .probe-box,
+.app-shell.dark-mode .top-panel,
+.app-shell.dark-mode section {
+  background: linear-gradient(145deg, rgba(17, 31, 50, 0.96), rgba(10, 20, 35, 0.94)) !important;
+  border-color: rgba(155, 181, 216, 0.16);
+  box-shadow: 0 22px 54px rgba(2, 8, 20, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+}
+
+.app-shell.light-mode .glass-panel,
+.app-shell.light-mode .metric-card,
+.app-shell.light-mode .intel-card,
+.app-shell.light-mode .command-tile,
+.app-shell.light-mode .mini-stat-box,
+.app-shell.light-mode .token-box,
+.app-shell.light-mode .smart-box,
+.app-shell.light-mode .ops-card,
+.app-shell.light-mode .ai-item,
+.app-shell.light-mode .leader-row,
+.app-shell.light-mode .alert-item,
+.app-shell.light-mode .watch-item,
+.app-shell.light-mode .probe-box,
+.app-shell.light-mode .top-panel,
+.app-shell.light-mode section {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(239, 245, 255, 0.96)) !important;
+  border-color: rgba(91, 117, 158, 0.16);
+  box-shadow: 0 18px 42px rgba(34, 55, 91, 0.075), inset 0 1px 0 #fff;
+}
+
+.app-shell .glass-panel,
+.app-shell .metric-card,
+.app-shell .intel-card,
+.app-shell .command-tile,
+.app-shell .ops-card,
+.app-shell section {
+  backdrop-filter: blur(16px);
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.app-shell .teacher-layout,
+.app-shell .student-dashboard,
+.app-shell .srs-layout,
+.app-shell .login-layout {
+  animation: page-arrive 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.app-shell .teacher-layout > aside {
+  border-color: rgba(99, 230, 198, 0.16) !important;
+  background: linear-gradient(165deg, rgba(14, 28, 46, 0.94), rgba(9, 18, 32, 0.94)) !important;
+}
+
+.app-shell.light-mode .teacher-layout > aside {
+  border-color: rgba(15, 159, 143, 0.16) !important;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.98), rgba(236, 244, 255, 0.96)) !important;
+}
+
+.app-shell .teacher-layout > main > *,
+.app-shell .student-dashboard > *,
+.app-shell .srs-content > * {
+  animation: card-arrive 560ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.app-shell .teacher-layout > main > *:nth-child(2),
+.app-shell .student-dashboard > *:nth-child(2),
+.app-shell .srs-content > *:nth-child(2) { animation-delay: 70ms; }
+
+.app-shell .teacher-layout > main > *:nth-child(3),
+.app-shell .student-dashboard > *:nth-child(3),
+.app-shell .srs-content > *:nth-child(3) { animation-delay: 120ms; }
+
+.app-shell .teacher-layout > main > *:nth-child(4),
+.app-shell .student-dashboard > *:nth-child(4),
+.app-shell .srs-content > *:nth-child(4) { animation-delay: 170ms; }
+
+.app-shell .teacher-layout > main > *:nth-child(5),
+.app-shell .student-dashboard > *:nth-child(5),
+.app-shell .srs-content > *:nth-child(5) { animation-delay: 220ms; }
+
+.app-shell .action-button {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(2, 8, 20, 0.12);
+}
+
+.app-shell .action-button.primary {
+  background: linear-gradient(120deg, var(--color-accent), #8ee8d7 55%, #b09aff) !important;
+  color: #09201e !important;
+  box-shadow: 0 12px 28px var(--color-accent-dim), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.app-shell .action-button.subtle {
+  border-color: var(--color-border) !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025));
+}
+
+.app-shell.light-mode .action-button.subtle {
+  background: linear-gradient(145deg, #fffaf1, #f1e8d9) !important;
+  box-shadow: 0 7px 18px rgba(34, 55, 91, 0.07);
+}
+
+.app-shell > nav[aria-label="Main navigation"] button[aria-current="page"] {
+  border-color: var(--color-border-bright) !important;
+  background: linear-gradient(120deg, var(--color-accent-dim), var(--color-purple-dim)) !important;
+  box-shadow: 0 8px 22px var(--color-accent-dim), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.app-shell .status-badge.active {
+  border-color: rgba(99, 230, 198, 0.3);
+  background: linear-gradient(120deg, var(--color-accent-dim), var(--color-purple-dim));
+  color: var(--color-accent) !important;
+}
+
+.app-shell input,
+.app-shell select,
+.app-shell textarea {
+  border-radius: 11px !important;
+}
+
+.login-screen {
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(77, 212, 199, 0.18), transparent 36%),
+    radial-gradient(ellipse at 88% 82%, rgba(142, 112, 246, 0.18), transparent 36%),
+    #07111f;
+  background-size: 130% 130%;
+  animation: aurora-drift 26s ease-in-out infinite;
+}
+
+.login-screen.light-mode {
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(15, 159, 143, 0.11), transparent 36%),
+    radial-gradient(ellipse at 88% 82%, rgba(112, 85, 223, 0.1), transparent 36%),
+    #f3f7ff;
+}
+
+.login-screen .login-showcase {
+  animation: page-arrive 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.login-screen .login-card {
+  animation: card-arrive 750ms 100ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.login-screen .login-live-card {
+  border-color: rgba(99, 230, 198, 0.2);
+  box-shadow: 0 26px 70px rgba(2, 8, 20, 0.27), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  animation: float-gently 7s ease-in-out infinite;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .app-shell .glass-panel:hover,
+  .app-shell .metric-card:hover,
+  .app-shell .intel-card:hover,
+  .app-shell .command-tile:hover,
+  .app-shell .ops-card:hover,
+  .app-shell section:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-border-bright);
+    box-shadow: 0 28px 60px rgba(2, 8, 20, 0.19), 0 0 24px var(--color-accent-dim);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell::before,
+  .app-shell .teacher-layout,
+  .app-shell .student-dashboard,
+  .app-shell .srs-layout,
+  .app-shell .login-layout,
+  .app-shell .teacher-layout > main > *,
+  .app-shell .student-dashboard > *,
+  .app-shell .srs-content > *,
+  .login-screen,
+  .login-screen .login-showcase,
+  .login-screen .login-card,
+  .login-screen .login-live-card {
+    animation: none !important;
+  }
+}
+
+.app-shell.dark-mode {
+  background-image:
+    radial-gradient(ellipse at 8% 0%, rgba(35, 213, 197, 0.17), transparent 34%),
+    radial-gradient(ellipse at 92% 10%, rgba(139, 103, 255, 0.2), transparent 32%),
+    radial-gradient(ellipse at 56% 100%, rgba(245, 91, 166, 0.1), transparent 38%),
+    linear-gradient(rgba(164, 179, 222, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(164, 179, 222, 0.028) 1px, transparent 1px) !important;
+  background-size: auto, auto, auto, 36px 36px, 36px 36px;
+}
+
+.app-shell.light-mode {
+  background-image:
+    radial-gradient(ellipse at 8% 0%, rgba(35, 190, 172, 0.14), transparent 34%),
+    radial-gradient(ellipse at 94% 8%, rgba(129, 99, 231, 0.13), transparent 32%),
+    radial-gradient(ellipse at 58% 100%, rgba(255, 158, 133, 0.11), transparent 38%),
+    linear-gradient(rgba(92, 102, 158, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(92, 102, 158, 0.035) 1px, transparent 1px) !important;
+  background-size: auto, auto, auto, 36px 36px, 36px 36px;
+}
+
+.app-shell.dark-mode .glass-panel,
+.app-shell.dark-mode .metric-card,
+.app-shell.dark-mode .intel-card,
+.app-shell.dark-mode .command-tile,
+.app-shell.dark-mode .mini-stat-box,
+.app-shell.dark-mode .token-box,
+.app-shell.dark-mode .smart-box,
+.app-shell.dark-mode .ops-card,
+.app-shell.dark-mode .ai-item,
+.app-shell.dark-mode .leader-row,
+.app-shell.dark-mode .alert-item,
+.app-shell.dark-mode .watch-item,
+.app-shell.dark-mode .probe-box,
+.app-shell.dark-mode .top-panel,
+.app-shell.dark-mode section {
+  background: linear-gradient(135deg, rgba(25, 38, 72, 0.97), rgba(15, 30, 55, 0.96) 58%, rgba(38, 27, 65, 0.94)) !important;
+  border-color: rgba(165, 165, 230, 0.2);
+}
+
+.app-shell.light-mode .glass-panel,
+.app-shell.light-mode .metric-card,
+.app-shell.light-mode .intel-card,
+.app-shell.light-mode .command-tile,
+.app-shell.light-mode .mini-stat-box,
+.app-shell.light-mode .token-box,
+.app-shell.light-mode .smart-box,
+.app-shell.light-mode .ops-card,
+.app-shell.light-mode .ai-item,
+.app-shell.light-mode .leader-row,
+.app-shell.light-mode .alert-item,
+.app-shell.light-mode .watch-item,
+.app-shell.light-mode .probe-box,
+.app-shell.light-mode .top-panel,
+.app-shell.light-mode section {
+  background: linear-gradient(135deg, #fffaf1, #f1e8d9 58%, #f8eee8) !important;
+  border-color: rgba(111, 101, 178, 0.19);
+}
+
+.app-shell.dark-mode .teacher-layout > aside {
+  background: linear-gradient(160deg, rgba(19, 39, 67, 0.98), rgba(27, 24, 58, 0.96) 58%, rgba(13, 30, 48, 0.98)) !important;
+}
+
+.app-shell.light-mode .teacher-layout > aside {
+  background: linear-gradient(160deg, #fffaf1, #f1e8d9 58%, #f2ebf8) !important;
+}
+
+.app-shell .action-button.primary {
+  background: linear-gradient(115deg, #12a99f, #536fe0 56%, #925ed9) !important;
+  color: #ffffff !important;
+  box-shadow: 0 12px 30px rgba(89, 100, 216, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.app-shell.light-mode .action-button.primary {
+  background: linear-gradient(115deg, #087f8c, #4f58bf 56%, #8246a4) !important;
+  color: #ffffff !important;
+}
+
+.app-shell.dark-mode .action-button.primary {
+  background: linear-gradient(115deg, #35cdbb, #6687f4 56%, #ba83ee) !important;
+  color: #10152a !important;
+}
+
+.app-shell .status-badge.active {
+  background: linear-gradient(115deg, var(--color-accent-dim), var(--color-purple-dim), rgba(255, 111, 145, 0.09));
+}
+
+.login-screen.dark-mode {
+  background:
+    radial-gradient(ellipse at 12% 12%, rgba(35, 213, 197, 0.22), transparent 33%),
+    radial-gradient(ellipse at 86% 16%, rgba(139, 103, 255, 0.24), transparent 34%),
+    radial-gradient(ellipse at 82% 86%, rgba(245, 91, 166, 0.16), transparent 34%),
+    radial-gradient(ellipse at 20% 95%, rgba(255, 170, 88, 0.1), transparent 30%),
+    #080d1b;
+}
+
+.login-screen.light-mode {
+  background:
+    radial-gradient(ellipse at 12% 12%, rgba(35, 190, 172, 0.17), transparent 33%),
+    radial-gradient(ellipse at 86% 16%, rgba(129, 99, 231, 0.17), transparent 34%),
+    radial-gradient(ellipse at 82% 86%, rgba(245, 91, 166, 0.1), transparent 34%),
+    radial-gradient(ellipse at 20% 95%, rgba(255, 170, 88, 0.11), transparent 30%),
+    #fbf7ef;
+}
+
+.login-screen.dark-mode .login-card {
+  border-color: rgba(158, 165, 235, 0.27) !important;
+  background: linear-gradient(145deg, rgba(23, 33, 62, 0.98), rgba(15, 25, 49, 0.98) 62%, rgba(37, 26, 59, 0.97)) !important;
+}
+
+.login-screen.light-mode .login-card {
+  border-color: rgba(117, 102, 192, 0.2) !important;
+  background: linear-gradient(145deg, #fffaf1, #f4ecdf 65%, #f8eee8) !important;
+}
+
+.login-screen .login-brand-mark,
+.login-screen .login-qr-orbit {
+  border-color: rgba(91, 218, 210, 0.48);
+  background: linear-gradient(140deg, rgba(35, 213, 197, 0.23), rgba(119, 96, 235, 0.2), rgba(245, 91, 166, 0.12));
+}
+
+.login-screen .login-showcase-copy h2 span {
+  color: #8de9df;
+}
+
+.login-screen.light-mode .login-showcase-copy h2 span {
+  color: transparent !important;
+  background: linear-gradient(95deg, #078f8c, #6558d7 62%, #c24e82);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.login-screen .login-role-grid > button {
+  border-color: rgba(154, 165, 222, 0.22) !important;
+  background: linear-gradient(125deg, rgba(66, 83, 144, 0.18), rgba(42, 48, 91, 0.18), rgba(100, 55, 113, 0.12)) !important;
+  color: var(--color-text, #f4f4ff) !important;
+}
+
+.login-screen .login-role-grid > button[style*="rgba(0,232,122,0.08)"] {
+  border-color: rgba(91, 218, 210, 0.62) !important;
+  background: linear-gradient(125deg, rgba(35, 213, 197, 0.2), rgba(119, 96, 235, 0.22), rgba(245, 91, 166, 0.13)) !important;
+}
+
+.login-screen.light-mode .login-role-grid > button {
+  border-color: rgba(117, 102, 192, 0.19) !important;
+  background: linear-gradient(125deg, #f0fbfa, #f1efff 60%, #fff2f7) !important;
+  color: #25304d !important;
+}
+
+.login-screen.light-mode .login-role-grid > button[style*="rgba(0,232,122,0.08)"] {
+  border-color: rgba(8, 127, 140, 0.46) !important;
+  background: linear-gradient(125deg, rgba(35, 190, 172, 0.18), rgba(129, 99, 231, 0.17), rgba(245, 91, 166, 0.1)) !important;
+}
+
+.login-screen .login-submit {
+  background: linear-gradient(115deg, #087f8c, #4f58bf 56%, #8246a4) !important;
+  color: #ffffff !important;
+}
+
+.login-screen .login-card > div:first-child button[style*="rgba(0,232,122,0.16)"] {
+  background: linear-gradient(115deg, #087f8c, #4f58bf 56%, #8246a4) !important;
+  color: #ffffff !important;
+}
+
+.login-screen .login-card > div:nth-child(2) > div:first-child > span:last-child {
+  border-color: rgba(91, 123, 215, 0.34) !important;
+  background: linear-gradient(115deg, rgba(35, 190, 172, 0.2), rgba(129, 99, 231, 0.2), rgba(245, 91, 166, 0.14)) !important;
+  color: #63dfd0 !important;
+}
+
+.login-screen.light-mode .login-card > div:nth-child(2) > div:first-child > span:last-child {
+  color: #4b49a7 !important;
+}
+
+.login-screen .login-submit:hover:not(:disabled) {
+  transform: none !important;
+  filter: none !important;
+}
+
+.login-screen .login-submit::before {
+  display: none !important;
+}
+
+.login-screen,
+.login-screen *,
+.login-screen *::before,
+.login-screen *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+.login-screen *:hover {
+  transform: none !important;
+}
+
+.app-shell.dark-mode .glass-panel:nth-child(3n + 1),
+.app-shell.dark-mode section:nth-child(3n + 1) {
+  border-color: rgba(79, 224, 207, 0.42) !important;
+  background-image: linear-gradient(140deg, rgba(45, 212, 191, 0.2), transparent 46%, rgba(59, 130, 246, 0.13)) !important;
+  box-shadow: 0 20px 46px rgba(2, 8, 20, 0.26), inset 0 1px 0 rgba(138, 248, 231, 0.14);
+}
+
+.app-shell.dark-mode .glass-panel:nth-child(3n + 2),
+.app-shell.dark-mode section:nth-child(3n + 2) {
+  border-color: rgba(164, 129, 255, 0.42) !important;
+  background-image: linear-gradient(140deg, rgba(129, 100, 235, 0.2), transparent 48%, rgba(236, 72, 153, 0.13)) !important;
+  box-shadow: 0 20px 46px rgba(2, 8, 20, 0.26), inset 0 1px 0 rgba(199, 171, 255, 0.14);
+}
+
+.app-shell.dark-mode .glass-panel:nth-child(3n),
+.app-shell.dark-mode section:nth-child(3n) {
+  border-color: rgba(255, 139, 169, 0.38) !important;
+  background-image: linear-gradient(140deg, rgba(244, 114, 182, 0.16), transparent 48%, rgba(251, 191, 36, 0.12)) !important;
+  box-shadow: 0 20px 46px rgba(2, 8, 20, 0.26), inset 0 1px 0 rgba(255, 175, 198, 0.12);
+}
+
+.app-shell.light-mode .glass-panel:nth-child(3n + 1),
+.app-shell.light-mode section:nth-child(3n + 1) {
+  border-color: rgba(8, 145, 137, 0.38) !important;
+  background-image: linear-gradient(140deg, rgba(45, 212, 191, 0.16), transparent 48%, rgba(59, 130, 246, 0.1)) !important;
+  box-shadow: 0 18px 38px rgba(12, 72, 94, 0.08), inset 0 1px 0 #ffffff;
+}
+
+.app-shell.light-mode .glass-panel:nth-child(3n + 2),
+.app-shell.light-mode section:nth-child(3n + 2) {
+  border-color: rgba(117, 83, 220, 0.36) !important;
+  background-image: linear-gradient(140deg, rgba(167, 139, 250, 0.17), transparent 48%, rgba(236, 72, 153, 0.09)) !important;
+  box-shadow: 0 18px 38px rgba(73, 52, 140, 0.075), inset 0 1px 0 #ffffff;
+}
+
+.app-shell.light-mode .glass-panel:nth-child(3n),
+.app-shell.light-mode section:nth-child(3n) {
+  border-color: rgba(213, 91, 126, 0.34) !important;
+  background-image: linear-gradient(140deg, rgba(251, 146, 160, 0.15), transparent 48%, rgba(251, 191, 36, 0.1)) !important;
+  box-shadow: 0 18px 38px rgba(118, 59, 82, 0.07), inset 0 1px 0 #ffffff;
+}
+
+.app-shell.light-mode .teacher-layout > aside {
+  border-color: rgba(117, 83, 220, 0.22) !important;
+  box-shadow: 0 18px 40px rgba(73, 52, 140, 0.09), inset 0 1px 0 #ffffff;
+}
