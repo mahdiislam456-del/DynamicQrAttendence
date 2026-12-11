@@ -3,10 +3,7 @@
 # Dynamic QR Attendance System
 **Cryptographically Rotating Attendance Automation for Metropolitan University**
 
-![Status](https://shields.io)
-![Institution](https://shields.io)
-![Security](https://shields.io)
-![License](https://shields.io)
+
 
 
 </div>
